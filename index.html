@@ -362,8 +362,10 @@ async function makeFirebase() {
   const [A, F] = await Promise.all([load('firebase-app'), load('firebase-firestore-lite').catch(() => load('firebase-firestore'))]);
   const app = A.initializeApp(FIREBASE_CONFIG), db = F.getFirestore(app);
   let Au, auth, authReady;
-  const needAuth = () => authReady || (authReady = load('firebase-auth').then(m => { Au = m; auth = Au.getAuth(app); }).catch(e => { authReady = null; throw e; }));
+  const needAuth = () => authReady || (authReady = load('firebase-auth').then(m => { Au = m; /* email login only: skip the popup/redirect helper, which is slow on phones */
+    auth = Au.initializeAuth(app, { persistence: [Au.indexedDBLocalPersistence, Au.browserLocalPersistence] }); }).catch(e => { authReady = null; throw e; }));
   const norm = d => { const o = { id: d.id, ...d.data() }; o.createdAt = ms(o.createdAt); o.updatedAt = ms(o.updatedAt); return o; };
+  if (location.hash.startsWith('#admin')) needAuth().catch(() => { }); /* fetch login code at the same time as the data */
   return {
     live: true, demo: false,
     async getConfig() { const s = await F.getDoc(F.doc(db, 'site', 'config')); return s.exists() ? s.data() : {}; },
@@ -1078,7 +1080,11 @@ window.addEventListener('hashchange', route);
   if (!cached) { applyConfig(); onScroll(); }
   /* 2. connect, then fetch settings and properties at the same time */
   await storeReady;
-  const [cfg, props] = await Promise.allSettled([Store.getConfig(), Store.listProperties(false)]);
+  const cfgReq = Store.getConfig(), propsReq = Store.listProperties(false);
+  /* Admin opens as soon as settings arrive, without waiting for the public listings */
+  let early = false;
+  if (isAdminRoute()) cfgReq.then(v => { Object.assign(S.cfg, v); early = true; route(); }).catch(() => { });
+  const [cfg, props] = await Promise.allSettled([cfgReq, propsReq]);
   if (cfg.status === 'fulfilled') { Object.assign(S.cfg, cfg.value); if (!sv_ok()) S.display = S.cfg.displayCurrency || 'asListed'; } else console.warn('config', cfg.reason);
   applyConfig();
   if (props.status === 'fulfilled') { S.props = props.value; S.loadErr = false; } else if (!cached) { console.error(props.reason); S.loadErr = true; }
@@ -1088,7 +1094,7 @@ window.addEventListener('hashchange', route);
     localStorage.setItem('el_cache', body.length < 1500000 ? body : JSON.stringify({ c: cfg.value }));
   } catch { }
   if (connectFailed) toast('Could not connect to the server. Check your internet and Firebase settings.', true);
-  route();
+  if (!(early && isAdminRoute())) route();
 })();
 function sv_ok() { try { return !!localStorage.getItem('el_cur'); } catch { return false; } }
 </script>
