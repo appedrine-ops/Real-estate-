@@ -279,7 +279,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 <footer><div class="wrap"><div class="foot">
   <div><a class="brand" href="#home"><span class="mark brandlogo">E</span><span class="bname"><span data-t="name"></span><small data-t="tagline"></small></span></a><p style="margin-top:12px" data-i18n="foot.desc">Professional property enquiries for land, houses and real estate opportunities.</p><div class="soc" id="fsoc" style="margin-top:14px"></div></div>
   <div class="footlinks"><a href="#home">Home</a><a href="#listings">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-</div><div class="copy"><span>© <span id="year"></span> <span data-t="name"></span>. <span data-i18n="foot.rights">All rights reserved.</span></span><a href="#admin" style="opacity:.85;border:1px solid var(--line);padding:4px 12px;border-radius:99px;display:inline-flex;align-items:center;gap:6px"><i class="ic" data-ico="lock"></i> Admin login</a></div></div></footer>
+</div><div class="copy"><span>© <span id="year"></span> <span data-t="name"></span>. <span data-i18n="foot.rights">All rights reserved.</span></span><a href="#admin" id="adminLink" style="display:none;opacity:.85;border:1px solid var(--line);padding:4px 12px;border-radius:99px;align-items:center;gap:6px"><i class="ic" data-ico="lock"></i> Admin login</a></div></div></footer>
 
 <a class="wafloat" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" hidden><svg viewBox="0 0 24 24"><use href="#waicon"/></svg></a>
 <a class="watip" id="waTip" target="_blank" rel="noopener" hidden data-i18n="wa.tip">Chat with us on WhatsApp</a>
@@ -585,7 +585,7 @@ function applyConfig() {
   const items = [];
   if (c.phone) items.push(`<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${ico('phone')}<span>${esc(c.phone)}</span></a>`);
   if (waNum()) items.push(`<a href="${waLink(cfgText('waMessage'))}" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24"><use href="#waicon"/></svg><span>WhatsApp: +${esc(waNum())}</span></a>`);
-  if (c.email) items.push(`<a href="mailto:${esc(c.email)}">${ico('mail')}<span>${esc(c.email)}</span></a>`);
+  if (c.email) items.push(`<a href="${esc(mailHref('Property enquiry', cfgText('waMessage') || ''))}">${ico('mail')}<span>WhatsApp not working? Email us: ${esc(c.email)}</span></a>`);
   if (c.address) items.push(`<div>${ico('pin')}<span>${esc(c.address)}</span></div>`);
   if (c.hours) items.push(`<div>${ico('clock')}<span>${esc(c.hours)}</span></div>`);
   $('#clist').innerHTML = items.join('');
@@ -600,7 +600,15 @@ function applyConfig() {
   else if (!applyConfig.tip) { applyConfig.tip = 1; $('#waTip').hidden = false; setTimeout(() => { $('#waTip').hidden = true; }, 9000); }
   $('#year').textContent = new Date().getFullYear();
 }
+/* email fallback for visitors who cannot use WhatsApp */
+const mailHref = (subject, body) => `mailto:${S.cfg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const isAdminRoute = () => location.hash.startsWith('#admin');
+/* the footer Admin link shows only on a device where an admin is signed in */
+const showAdminLink = on => {
+  try { if (on !== undefined) on ? localStorage.setItem('el_admin', '1') : localStorage.removeItem('el_admin'); on = !!localStorage.getItem('el_admin'); } catch { }
+  $('#adminLink').style.display = on ? 'inline-flex' : 'none';
+};
+showAdminLink();
 
 /* ---------------- listings ---------------- */
 function visibleProps() {
@@ -710,6 +718,7 @@ function openProp(id, skipHash) {
     ${p.location ? `<h4 style="margin:22px 0 8px">${t('m.location')}</h4><iframe class="map" loading="lazy" title="Map" src="https://maps.google.com/maps?q=${encodeURIComponent(p.location)}&output=embed"></iframe>` : ''}</div>
   <aside class="mside"><div class="price" style="font-size:26px">${pr.main}</div>${pr.sub ? `<div class="psub">${pr.sub}</div>` : ''}
     <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}"><svg class="ico-wa" viewBox="0 0 24 24"><use href="#waicon"/></svg> ${t('m.wa')}</a>
+    ${S.cfg.email ? `<a class="btn outline" href="${esc(mailHref(p.title, msg))}">${ico('mail')} Email us</a>` : ''}
     <a class="btn" href="${telHref()}">${ico('phone')} ${t('m.call')}</a>
     <button class="btn outline" id="mEnq">${ico('mail')} ${t('m.enq')}</button><a class="btn outline" target="_blank" rel="noopener" href="${mapsUrl(p)}">${ico('pin')} Open in Google Maps</a><button class="btn outline" type="button" data-share="${esc(p.id)}">${ico('share')} Share this property</button></aside></div>`;
   drawGal();
@@ -824,9 +833,9 @@ function adminRoute() {
   } else if (A.user) drawAdmin();
 }
 async function onAuth(user) {
-  if (!user) { A.user = null; return drawLogin(); }
+  if (!user) { A.user = null; showAdminLink(false); return drawLogin(); }
   if (!(await Store.checkAdmin(user.email))) { await Store.logout(); A.user = null; return drawLogin('This account is not authorised as an admin. Add the email to the "admins" collection (see Setup tab in the guide).'); }
-  A.user = user; drawAdmin();
+  A.user = user; showAdminLink(true); drawAdmin();
 }
 function drawLogin(msg) {
   if (connectFailed) msg = 'Could not connect to Firebase. Check your internet connection and the FIREBASE_CONFIG in the file.';
