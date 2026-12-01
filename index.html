@@ -169,6 +169,20 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 @media(max-width:700px){.fgrid,.fgrid3{grid-template-columns:1fr}.prow{flex-wrap:wrap}.prow .acts{width:100%;justify-content:flex-start}.sheet{padding:0}.sheetbox{border-radius:0;min-height:100%}}
 @media(max-width:1000px){.hdr.solid,.wc{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:600px){.abar .in{height:auto;padding:10px 0;flex-wrap:wrap}.abar .in .brand{flex:1 1 100%}}
+/* rounded gold edges */
+.property,.cat{border:1.5px solid var(--gold);border-radius:22px}
+.vbtn,.rbtn{border:1.5px solid var(--gold);border-radius:99px}
+.rbtn{border-radius:50%}
+.rbtn.wa{border:2px solid var(--gold)}
+.heart{border:1.5px solid var(--gold)}
+.cat .cico{border:2px solid var(--gold)}
+.cat .go{border:1.5px solid var(--gold)}
+.light .viewall{border:1.5px solid var(--gold);border-radius:99px;padding:10px 18px;background:#fff;width:max-content}
+.pill{border-color:var(--gold)}
+.wc,.hstat:not(.wa){border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+/* edge changes colour while tapped */
+:is(.rbtn,.vbtn,.heart,.iconbtn,.menu,.btn,.pill,.cat,.hstat,.wafloat,.light .viewall){-webkit-tap-highlight-color:transparent;transition:border-color .35s,box-shadow .35s,transform .15s}
+:is(.rbtn,.rbtn.wa,.vbtn,.heart,.iconbtn,.menu,.btn,.pill,.cat,.hstat,.hstat.wa,.wafloat,.light .viewall):active{border-color:#8a5a00;box-shadow:0 0 0 3px #d4a84f80;transform:scale(.97);transition-duration:0s}
 </style>
 </head>
 <body>
@@ -318,7 +332,7 @@ const DEFAULTS = {
   heroSubtitle: 'Discover premium land, homes and commercial properties in top locations. Clear details, honest guidance and a brighter tomorrow.',
   heroBadge: 'Modern living awaits', popular: 'Kampala, Entebbe, Mukono, Wakiso', heroCardTitle: 'More Than Just Properties', heroCardSub: 'A Better Way of Living',
   whyTitle: 'Your Trusted Real Estate Partner', whyText: 'We provide expert guidance, clear listings and complete support to help you find the perfect property.',
-  heroVideoUrl: '', heroImageUrl: IMG_HOUSE, accent: '#e8bd68',
+  heroVideoUrl: '', heroImageUrl: IMG_HOUSE, accent: '#d4a84f',
   phone: '+256 782 244513', whatsapp: '256782244513', email: '', address: 'Kampala, Uganda', hours: 'Mon – Sat · 8:00 am – 6:00 pm',
   aboutTitle: 'Helping you make your next property move.',
   aboutText: 'We connect property seekers with land and real estate opportunities, offering clear communication and support throughout the enquiry process.\n\nWhether you are searching for a plot of land, a family home or a commercial space, tell us what you need and we will discuss the options available.',
@@ -525,7 +539,7 @@ function applyConfig() {
   const c = S.cfg; applyLang();
   $$('[data-ico]').forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico); });
   S.rates = { UGX: 1, ...(c.rates || {}) };
-  const acc = /^#[0-9a-f]{6}$/i.test(c.accent) ? c.accent : DEFAULTS.accent;
+  const acc = /^#[0-9a-f]{6}$/i.test(c.accent) && lum(c.accent) < .9 ? c.accent : DEFAULTS.accent; /* near-white would be invisible */
   const r = document.documentElement.style; r.setProperty('--gold', acc); r.setProperty('--gold2', mixWhite(acc, .4)); r.setProperty('--ink', lum(acc) > .6 ? '#21172a' : '#ffffff');
   document.title = `${c.name} | Property Sales & Real Estate`;
   $('meta[name=description]').content = (c.heroSubtitle || '').slice(0, 155);
@@ -725,6 +739,7 @@ $('#catGrid').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key 
 $('#viewAll').addEventListener('click', () => { resetFilters(); renderProps(); goListings(); });
 $('[data-viewall]').addEventListener('click', () => { resetFilters(); renderProps(); });
 $('#hsearchBtn').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#fq').focus(), 450); });
+document.addEventListener('touchstart', () => { }, { passive: true }); /* lets iPhones show the tap effect */
 const hdr = $('#hdr'), onScroll = () => hdr.classList.toggle('solid', scrollY > 40 || links.classList.contains('open'));
 addEventListener('scroll', onScroll, { passive: true });
 menu.onclick = () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); onScroll(); };
