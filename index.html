@@ -8,7 +8,10 @@
 <meta name="description" content="Explore land, homes and real estate opportunities. Contact us for property information and viewing appointments.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231c33'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e8bd68' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-lite.js">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -164,6 +167,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 .login{max-width:420px;margin:12vh auto;padding:0 18px}.err{color:#ff9b9b;font-size:13px;min-height:18px}
 .enq{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#ffffff05}.enq.new{border-color:var(--gold)}.enq p{margin:8px 0;white-space:pre-wrap}.enq .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 @media(max-width:700px){.fgrid,.fgrid3{grid-template-columns:1fr}.prow{flex-wrap:wrap}.prow .acts{width:100%;justify-content:flex-start}.sheet{padding:0}.sheetbox{border-radius:0;min-height:100%}}
+@media(max-width:1000px){.hdr.solid,.wc{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -338,8 +342,12 @@ const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http
 /* ---------------- storage layers ---------------- */
 async function makeFirebase() {
   const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
-  const [A, Au, F] = await Promise.all(['firebase-app', 'firebase-auth', 'firebase-firestore'].map(m => import(base + m + '.js')));
-  const app = A.initializeApp(FIREBASE_CONFIG), auth = Au.getAuth(app), db = F.getFirestore(app);
+  const load = m => import(base + m + '.js');
+  /* Visitors only need the small "lite" database library. Login code loads only when Admin is opened. */
+  const [A, F] = await Promise.all([load('firebase-app'), load('firebase-firestore-lite').catch(() => load('firebase-firestore'))]);
+  const app = A.initializeApp(FIREBASE_CONFIG), db = F.getFirestore(app);
+  let Au, auth, authReady;
+  const needAuth = () => authReady || (authReady = load('firebase-auth').then(m => { Au = m; auth = Au.getAuth(app); }).catch(e => { authReady = null; throw e; }));
   const norm = d => { const o = { id: d.id, ...d.data() }; o.createdAt = ms(o.createdAt); o.updatedAt = ms(o.updatedAt); return o; };
   return {
     live: true, demo: false,
@@ -371,11 +379,11 @@ async function makeFirebase() {
     async listEnquiries() { const s = await F.getDocs(F.query(F.collection(db, 'enquiries'), F.orderBy('createdAt', 'desc'))); return s.docs.map(norm); },
     async updateEnquiry(id, patch) { await F.updateDoc(F.doc(db, 'enquiries', id), patch); },
     async deleteEnquiry(id) { await F.deleteDoc(F.doc(db, 'enquiries', id)); },
-    onAuth(cb) { Au.onAuthStateChanged(auth, cb); },
-    async login(email, pass) { await Au.signInWithEmailAndPassword(auth, email, pass); },
-    async logout() { await Au.signOut(auth); },
+    async onAuth(cb) { await needAuth(); Au.onAuthStateChanged(auth, cb); },
+    async login(email, pass) { await needAuth(); await Au.signInWithEmailAndPassword(auth, email, pass); },
+    async logout() { await needAuth(); await Au.signOut(auth); },
     async checkAdmin(email) { try { return (await F.getDoc(F.doc(db, 'admins', String(email).toLowerCase()))).exists(); } catch (e) { return false; } },
-    async resetPassword(email) { await Au.sendPasswordResetEmail(auth, email); }
+    async resetPassword(email) { await needAuth(); await Au.sendPasswordResetEmail(auth, email); }
   };
 }
 function makeLocal(seed) {
@@ -506,6 +514,11 @@ const CAT_IMG = { Land: 'https://images.unsplash.com/photo-1500382017468-9049fed
 const FAV = new Set(); try { JSON.parse(localStorage.getItem('el_fav') || '[]').forEach(x => FAV.add(x)); } catch { }
 const saveFav = () => { try { localStorage.setItem('el_fav', JSON.stringify([...FAV])); } catch { } };
 
+/* run a job only when the element is about to scroll into view */
+const jobs = new WeakMap();
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); jobs.get(e.target)?.(); }), { rootMargin: '300px' }) : null;
+const whenNear = (el, job) => { if (!io) return job(); jobs.set(el, job); io.unobserve(el); io.observe(el); };
+
 /* ---------------- apply site config ---------------- */
 function applyConfig() {
   const c = S.cfg; applyLang();
@@ -521,7 +534,8 @@ function applyConfig() {
   $('#favicon').href = c.logoUrl ? safeUrl(c.logoUrl) : `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231c33'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='${encodeURIComponent(acc)}' font-family='Georgia'%3E${letter}%3C/text%3E%3C/svg%3E`;
   /* hero video / image */
   const hero = $('#home'), v = $('#heroVideo'), vs = safeUrl(c.heroVideoUrl), img = safeUrl(c.heroImageUrl);
-  hero.style.backgroundImage = img ? `url("${img.replace(/"/g, '%22')}")` : 'none';
+  const sized = (u, w) => (optImg(u, w) || '').replace(/"/g, '%22'), small = innerWidth <= 600;
+  hero.style.backgroundImage = img ? `url("${sized(img, small ? 800 : 1400)}")` : 'none';
   if (vs) {
     if (v.dataset.src !== vs) { v.dataset.src = vs; v.src = vs; }
     v.poster = img || ''; v.muted = true; v.hidden = false;
@@ -534,9 +548,9 @@ function applyConfig() {
   $('#heroCard').hidden = !(c.heroCardTitle || '').trim();
   const wlines = lines(c.why).slice(0, 4), WI = ['shield', 'user', 'pin', 'chat'];
   $('#whyCards').innerHTML = wlines.map(([ti, d], i) => `<div class="wc"><div class="wi">${ico(WI[i % 4])}</div><div><b>${esc(ti)}</b><small>${esc(d)}</small></div></div>`).join('');
-  $('#why').style.backgroundImage = `linear-gradient(90deg,#0f0c18f2 10%,#0f0c18a8 70%),url("${(img || '').replace(/"/g, '%22')}")`;
+  whenNear($('#why'), () => { $('#why').style.backgroundImage = `linear-gradient(90deg,#0f0c18f2 10%,#0f0c18a8 70%),url("${sized(img, small ? 800 : 1400)}")`; });
   /* about */
-  $('#aboutImg').style.backgroundImage = `url("${(safeUrl(c.aboutImageUrl) || img || '').replace(/"/g, '%22')}")`;
+  whenNear($('#aboutImg'), () => { $('#aboutImg').style.backgroundImage = `url("${sized(safeUrl(c.aboutImageUrl) || img, 800)}")`; });
   /* services & faq */
   $('#ctaWa').href = waLink(cfgText('waMessage')); $('#ctaCall').href = telHref();
   /* contact */
@@ -547,7 +561,7 @@ function applyConfig() {
   if (c.address) items.push(`<div>${ico('pin')}<span>${esc(c.address)}</span></div>`);
   if (c.hours) items.push(`<div>${ico('clock')}<span>${esc(c.hours)}</span></div>`);
   $('#clist').innerHTML = items.join('');
-  const mf = $('#mapFrame'); if (c.address) { const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(c.address) + '&output=embed'; if (mf.dataset.s !== src) { mf.dataset.s = src; mf.src = src; } mf.hidden = false; } else mf.hidden = true;
+  const mf = $('#mapFrame'); if (c.address) { const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(c.address) + '&output=embed'; mf.hidden = false; if (mf.dataset.s !== src) { mf.dataset.s = src; whenNear(mf, () => { mf.src = src; }); } } else mf.hidden = true;
   const soc = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['x', 'X'], ['youtube', 'YouTube']].filter(([k]) => safeUrl(c[k]));
   const socHtml = soc.map(([k, n]) => `<a href="${esc(safeUrl(c[k]))}" target="_blank" rel="noopener">${n}</a>`).join('');
   $('#soc').innerHTML = socHtml; $('#fsoc').innerHTML = (waNum() ? `<a href="${waLink(cfgText('waMessage'))}" target="_blank" rel="noopener">${t('foot.wa')}</a>` : '') + socHtml;
@@ -633,7 +647,7 @@ function renderProps() {
   const st = all.length ? [['house', all.length, 'Properties Listed'], ['tag', avail, 'Available Now'], ['grid', types, 'Property Types'], ['chat', '24/7', 'WhatsApp Support']] : [['chat', '24/7', 'WhatsApp Support']];
   $('#hstats').innerHTML = st.map(([i, n, l]) => `${l === 'WhatsApp Support' ? `<a class="hstat" target="_blank" rel="noopener" href="${waLink(cfgText('waMessage'))}">` : '<div class="hstat">'}${ico(i)}<div><b>${n}</b><small>${l}</small></div>${l === 'WhatsApp Support' ? '</a>' : '</div>'}`).join('');
   $('#catGrid').innerHTML = CATS.map(([ty, ic, name, sub]) => {
-    const list = all.filter(p => p.type === ty), im = safeUrl(list.map(p => (p.images || [])[0]).find(Boolean)) || CAT_IMG[ty];
+    const list = all.filter(p => p.type === ty), im = optImg(safeUrl(list.map(p => (p.images || [])[0]).find(Boolean)) || CAT_IMG[ty], 500);
     return `<article class="cat" data-cat="${ty}" tabindex="0" role="button" aria-label="${name} properties"><div class="cimg" style="background-image:url('${esc(im)}')"></div><div class="cbody"><span class="cico">${ico(ic)}</span><div><h3>${name}</h3><small>${sub}</small><em>${list.length} ${list.length === 1 ? 'property' : 'properties'}</em></div><span class="go">${ico('arrow')}</span></div></article>`;
   }).join('');
   const f = S.f;
@@ -692,7 +706,8 @@ const menu = $('#menu'), links = $('#navlinks');
 const goListings = () => $('#listings').scrollIntoView({ behavior: 'smooth' });
 const resetFilters = () => { Object.assign(S.f, { q: '', type: '', purpose: '', saved: false }); $('#fq').value = ''; };
 $('#searchForm').addEventListener('submit', e => { e.preventDefault(); S.f.q = $('#fq').value.toLowerCase().trim(); renderProps(); goListings(); });
-$('#fq').addEventListener('input', () => { S.f.q = $('#fq').value.toLowerCase().trim(); renderProps(); });
+let typing;
+$('#fq').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { S.f.q = $('#fq').value.toLowerCase().trim(); renderProps(); }, 200); });
 $('#popular').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; $('#fq').value = b.dataset.q; S.f.q = b.dataset.q.toLowerCase(); renderProps(); goListings(); });
 $('#pills').addEventListener('click', e => {
   const b = e.target.closest('[data-pf]'); if (!b) return; const v = b.dataset.pf;
@@ -770,7 +785,10 @@ service cloud.firestore {
 
 function adminRoute() {
   $('#site').hidden = true; $('#admin').hidden = false; document.title = 'Admin | ' + S.cfg.name; $('#waFloat').hidden = true; $('#waTip').hidden = true; window.scrollTo(0, 0);
-  if (!adminRoute.init) { adminRoute.init = true; Store.onAuth(onAuth); } else drawAdmin();
+  if (!adminRoute.init) {
+    adminRoute.init = true; root.innerHTML = '<div class="login"><p style="text-align:center">Loading admin…</p></div>';
+    Promise.resolve(Store.onAuth(onAuth)).catch(e => { console.error(e); adminRoute.init = false; root.innerHTML = '<div class="login"><p style="text-align:center">Could not load the login. Check your internet and refresh.</p></div>'; });
+  } else if (A.user) drawAdmin();
 }
 async function onAuth(user) {
   if (!user) { A.user = null; return drawLogin(); }
@@ -1037,6 +1055,7 @@ window.addEventListener('hashchange', route);
     const k = JSON.parse(localStorage.getItem('el_cache') || 'null');
     if (k && k.c) { Object.assign(S.cfg, k.c); applyConfig(); if (k.p) { S.props = k.p; S.loaded = true; renderProps(); onScroll(); } cached = true; }
   } catch { }
+  if (!cached) { applyConfig(); onScroll(); }
   /* 2. connect, then fetch settings and properties at the same time */
   await storeReady;
   const [cfg, props] = await Promise.allSettled([Store.getConfig(), Store.listProperties(false)]);
