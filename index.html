@@ -8,7 +8,7 @@
 <meta name="description" content="Explore land, homes and real estate opportunities. Contact us for property information and viewing appointments.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231c33'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e8bd68' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -403,9 +403,11 @@ function makeLocal(seed) {
     async resetPassword() { throw new Error('Not available in preview mode'); }
   };
 }
-let Store, connectFailed = false;
-try { Store = LIVE ? await makeFirebase() : makeLocal(true); }
-catch (e) { console.error(e); connectFailed = true; Store = makeLocal(false); }
+let Store = { demo: false, live: LIVE }, connectFailed = false;
+const storeReady = (async () => {
+  try { Store = LIVE ? await makeFirebase() : makeLocal(true); }
+  catch (e) { console.error(e); connectFailed = true; Store = makeLocal(false); }
+})();
 
 const I18N = {"en": {"nav.props": "Properties", "nav.services": "Services", "nav.about": "About", "nav.faq": "FAQ", "nav.contact": "Contact", "nav.enquire": "Enquire now ↗", "menu": "Menu", "cur.asListed": "Price: as listed", "hero.explore": "Explore properties ↓", "hero.wa": "WhatsApp us", "search.ph": "Search location or property", "type.all": "All property types", "purpose.all": "Sale or rent", "budget.any": "Any budget (UGX)", "b.50": "Up to 50M", "b.100": "Up to 100M", "b.250": "Up to 250M", "b.500": "Up to 500M", "b.1000": "Up to 1 Billion", "search.btn": "Search", "list.eyebrow": "Featured opportunities", "list.title": "Explore available properties", "list.sub": "Browse the catalogue and contact us for verified details, documentation and viewing arrangements.", "sort": "Sort", "sort.featured": "Featured first", "sort.new": "Newest", "sort.low": "Price: low to high", "sort.high": "Price: high to low", "empty.none": "No matching properties found. Try another search or contact us for assistance.", "empty.noprops": "New properties are being added. Contact us on WhatsApp to hear about current opportunities.", "empty.err": "We could not load properties right now. Please refresh, or contact us directly.", "rate.note": "Converted prices are approximate and for guidance only; the listed currency applies.", "svc.eyebrow": "What we do", "svc.title": "Real estate services", "svc.sub": "Practical support for people looking to buy, sell, rent or invest in property.", "step1.t": "Tell us what you need", "step1.d": "Share your location, budget and property type by WhatsApp, call or the form below.", "step2.t": "We shortlist options", "step2.d": "We send suitable properties with photos, prices and location details.", "step3.t": "Visit and decide", "step3.d": "Book a viewing, ask your questions and take the next step with confidence.", "about.eyebrow": "A personal approach to property", "check1": "Responsive property enquiries", "check2": "Viewing coordination", "check3": "Clear property information", "check4": "Buyer and seller support", "about.btn": "Get in touch", "faq.eyebrow": "Good to know", "faq.title": "Frequently asked questions", "contact.eyebrow": "Let's talk property", "contact.title": "Looking to buy, sell or rent?", "contact.sub": "Tell us what you are looking for. Contact us directly, or send an enquiry and we will get back to you.", "form.title": "Send an enquiry", "form.name": "Your name *", "form.phone": "Phone / WhatsApp *", "form.email": "Email (optional)", "form.prop": "Property of interest (optional)", "form.msg": "How can we help? *", "form.send": "Send enquiry", "form.sending": "Sending…", "form.err1": "Please fill in your name, phone and message.", "form.errEmail": "Please enter a valid email or leave it blank.", "form.wait": "Please wait a moment before sending another enquiry.", "form.fail": "Sorry, we could not send that. Please message us on WhatsApp instead.", "form.ok": "Thank you! Your enquiry has been received.", "form.okwa": "Continue on WhatsApp ↗", "foot.desc": "Professional property enquiries for land, houses and real estate opportunities.", "foot.rights": "All rights reserved.", "wa.tip": "Chat with us on WhatsApp", "wa.hello": "Hello, I would like more information about:", "card.view": "View details", "card.feat": "Featured", "card.video": "Video", "bed": "bed", "bath": "bath", "price.req": "Price on request", "price.listed": "Listed at", "m.about": "About this property", "m.features": "Features", "m.location": "Location", "m.wa": "Enquire on WhatsApp", "m.call": "Call us", "m.enq": "Send an enquiry", "m.share": "Share this property", "m.copied": "Link copied", "f.type": "Type", "f.purpose": "Purpose", "f.status": "Status", "f.size": "Size", "f.beds": "Bedrooms", "f.baths": "Bathrooms", "trust.props": "Properties listed", "trust.types": "Property types", "trust.wa": "WhatsApp enquiries", "v.Land": "Land", "v.House": "House", "v.Apartment": "Apartment", "v.Commercial": "Commercial", "v.Rental": "Rental", "v.For sale": "For sale", "v.For rent": "For rent", "v.Available": "Available", "v.Under offer": "Under offer", "v.Sold": "Sold", "v.Rented": "Rented"}};
 Object.assign(I18N.en, {"nav.home": "Home", "scroll": "Scroll", "trust.cur": "Price currencies", "why.eyebrow": "Why choose us", "why.title": "We care about your property journey", "cta.title": "Ready to find your property?", "cta.sub": "Message us today and we will help you take the next step.", "cta.btn": "Enquire now", "test.eyebrow": "What clients say", "foot.wa": "WhatsApp"});
@@ -600,12 +602,18 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (b) { e.preventDefault(); shareProp(b.dataset.share); } });
 const telHref = () => 'tel:' + (S.cfg.phone || '').replace(/[^\d+]/g, '');
+function optImg(u, w) {
+  if (!u || u.startsWith('data:')) return u;
+  if (/res\.cloudinary\.com\/[^/]+\/image\/upload\/(?!.*(f_auto|w_))/.test(u)) return u.replace('/upload/', `/upload/f_auto,q_auto,w_${w}/`);
+  if (u.includes('images.unsplash.com')) return u.replace(/([?&])w=\d+/, `$1w=${w}`);
+  return u;
+}
 function cardHTML(p) {
-  const pr = priceParts(p), closed = p.status && p.status !== 'Available', img = safeUrl((p.images || [])[0]) || PLACEHOLDER, rent = p.purpose === 'For rent', fav = FAV.has(p.id);
+  const pr = priceParts(p), closed = p.status && p.status !== 'Available', img = optImg(safeUrl((p.images || [])[0]), 700) || PLACEHOLDER, rent = p.purpose === 'For rent', fav = FAV.has(p.id);
   const items = []; if (p.bedrooms) items.push(['bed', p.bedrooms + (p.bedrooms == 1 ? ' Bed' : ' Beds')]); if (p.bathrooms) items.push(['bath', p.bathrooms + (p.bathrooms == 1 ? ' Bath' : ' Baths')]);
   if (!items.length) items.push([TYPE_ICON[p.type] || 'house', tv(p.type)]); if (p.size) items.push(['area', p.size]);
   const meta = items.map(([i, x]) => `<span>${ico(i)}${esc(x)}</span>`).join('');
-  return `<article class="property${closed ? ' closed' : ''}"><div class="photo" data-open="${esc(p.id)}"><img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">
+  return `<article class="property${closed ? ' closed' : ''}"><div class="photo" data-open="${esc(p.id)}"><img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="700" height="525">
     <span class="tag${rent ? ' rent' : ''}">${esc(tv(p.purpose || 'For sale'))}</span>${p.featured ? `<span class="tag feat">${ico('star')}${t('card.feat')}</span>` : ''}${p.video ? `<span class="tag vid">${ico('play')}${t('card.video')}</span>` : ''}${closed ? `<div class="ribbon">${esc(tv(p.status))}</div>` : ''}
     <button class="heart${fav ? ' on' : ''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save ${esc(p.title)}">${ico('heart')}</button></div>
     <div class="details"><h3>${esc(p.title)}</h3><div class="location">${ico('pin')}${esc(p.location)}</div>${ratingBlock(p)}<div class="cprice${rent ? ' rent' : ''}">${pr.main}</div><div class="meta">${meta}</div>
@@ -892,7 +900,7 @@ function drawMedia() {
 async function uploadMany(files, folder, box, popt, onDone) {
   for (const f of files) {
     const row = document.createElement('div'); row.className = 'u'; row.innerHTML = `${esc(f.name)}<div class="pb"><i></i></div>`; box.append(row);
-    if (Store.live && !CLOUD) popt = { ...popt, max: Math.min(popt.max || 1600, 900), q: .7 };
+    if (Store.live && !CLOUD) popt = { ...popt, max: Math.min(popt.max || 1600, 800), q: .65 };
     try { const file = await prep(f, popt); const url = await Store.upload(file, folder, pct => { row.querySelector('i').style.width = pct + '%'; }); onDone(url); row.remove(); }
     catch (ex) { console.error(ex); row.textContent = `Failed: ${f.name} — ${ex.message || ex.code}`; row.style.color = '#ff9b9b'; setTimeout(() => row.remove(), 7000); }
   }
@@ -1023,10 +1031,23 @@ window.addEventListener('hashchange', route);
 
 (async function boot() {
   try { const sv = localStorage.getItem('el_cur'); if (sv) S.display = sv; } catch { }
-  try { const c = await Store.getConfig(); Object.assign(S.cfg, c); if (!sv_ok()) S.display = S.cfg.displayCurrency || 'asListed'; } catch (e) { console.warn('config', e); }
+  /* 1. instant paint from the last visit */
+  let cached = false;
+  if (LIVE) try {
+    const k = JSON.parse(localStorage.getItem('el_cache') || 'null');
+    if (k && k.c) { Object.assign(S.cfg, k.c); applyConfig(); if (k.p) { S.props = k.p; S.loaded = true; renderProps(); onScroll(); } cached = true; }
+  } catch { }
+  /* 2. connect, then fetch settings and properties at the same time */
+  await storeReady;
+  const [cfg, props] = await Promise.allSettled([Store.getConfig(), Store.listProperties(false)]);
+  if (cfg.status === 'fulfilled') { Object.assign(S.cfg, cfg.value); if (!sv_ok()) S.display = S.cfg.displayCurrency || 'asListed'; } else console.warn('config', cfg.reason);
   applyConfig();
-  try { S.props = await Store.listProperties(false); } catch (e) { console.error(e); S.loadErr = true; }
+  if (props.status === 'fulfilled') { S.props = props.value; S.loadErr = false; } else if (!cached) { console.error(props.reason); S.loadErr = true; }
   S.loaded = true; renderProps(); onScroll();
+  if (LIVE && !connectFailed && cfg.status === 'fulfilled' && props.status === 'fulfilled') try {
+    const body = JSON.stringify({ c: cfg.value, p: S.props });
+    localStorage.setItem('el_cache', body.length < 1500000 ? body : JSON.stringify({ c: cfg.value }));
+  } catch { }
   if (connectFailed) toast('Could not connect to the server. Check your internet and Firebase settings.', true);
   route();
 })();
