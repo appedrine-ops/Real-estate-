@@ -188,6 +188,13 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 .member img,.member .initial{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 12px;display:grid;place-items:center}
 .member .initial{font:700 38px var(--serif);background:#fff3d6;color:#9a6b12}
 .member h3{margin:0;font:700 16px var(--serif)}.member p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0 0;padding:0;list-style:none}
+.info-card{border:1.5px solid var(--gold);border-radius:20px;padding:18px}.light .info-card{background:#fff}
+.info-card h3{margin:0 0 6px;font:700 16px var(--serif)}.info-card p{margin:0;font-size:13px;color:var(--muted)}
+.steps{counter-reset:s}.steps li{counter-increment:s}.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border-radius:50%;background:var(--gold);color:#1d1526;font-weight:800}
+.sellbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}.sellbox p{margin:0;color:var(--muted)}
+.qa{background:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:14px 18px;margin-top:12px}.qa summary{cursor:pointer;font-weight:700}.qa p{margin:10px 0 0;font-size:14px;color:var(--muted)}
+#viewFields[hidden],#sellFields[hidden],#enqProp[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -198,7 +205,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 <div id="site">
 <header class="hdr" id="hdr"><div class="wrap nav">
   <a class="brand" href="#home" aria-label="Home"><span class="mark brandlogo">E</span><span class="bname"><span data-t="name">Millennium Lands</span><small data-t="tagline"></small></span></a>
-  <nav class="navlinks" id="navlinks"><a href="#home" class="on">Home</a><a href="#listings">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav class="navlinks" id="navlinks"><a href="#home" class="on">Home</a><a href="#listings">Properties</a><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <div class="navr"><button class="iconbtn" id="hsearchBtn" type="button" aria-label="Search properties"><i class="ic" data-ico="search"></i></button><a class="btn sm" href="#contact">Get Started</a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false">Menu</button></div>
 </div></header>
 
@@ -242,6 +249,12 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
     <div class="hb-a"><a class="btn" id="ctaWa" href="#" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24"><use href="#waicon"/></svg> Contact on WhatsApp</a><a class="btn outline" id="ctaCall" href="#"><i class="ic" data-ico="phone"></i> Schedule a Call</a></div></div>
 </div></section>
 
+<section class="sec light" id="services" hidden><div class="wrap"><div class="eyebrow">What we do</div><h2 class="h2">Our services</h2><div class="infogrid" id="svcGrid"></div></div></section>
+
+<section class="sec" id="buying" hidden><div class="wrap"><div class="eyebrow">Step by step</div><h2 class="h2">How buying works</h2><ol class="infogrid steps" id="stepGrid"></ol></div></section>
+
+<section class="sec light" id="sell"><div class="wrap sellbox"><div><div class="eyebrow">Property owners</div><h2 class="h2">Sell or rent out your property with us</h2><p>Tell us about your land or building and we will contact you to discuss it.</p></div><button class="btn" type="button" data-req="sell">List your property</button></div></section>
+
 <section class="sec" id="about"><div class="wrap aboutgrid">
   <div class="aboutvisual" id="aboutImg" role="img" aria-label="About us"></div>
   <div class="aboutcopy"><div class="eyebrow" data-i18n="about.eyebrow">A personal approach to property</div><h2 class="h2" data-t="aboutTitle"></h2>
@@ -251,6 +264,8 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 </div></section>
 
 <section class="sec light" id="team" hidden><div class="wrap"><div class="eyebrow">Our team</div><h2 class="h2">Meet the people you will deal with</h2><div class="teamgrid" id="teamGrid"></div></div></section>
+
+<section class="sec light" id="faq" hidden><div class="wrap"><div class="eyebrow">Good to know</div><h2 class="h2">Common questions</h2><div id="faqList"></div></div></section>
 
 <section class="sec" id="contact"><div class="wrap"><div class="cgrid">
   <div class="cbox">
@@ -263,10 +278,13 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
   <div class="cbox">
     <h2 class="h2" style="margin-top:0" data-i18n="form.title">Send an enquiry</h2>
     <form class="form" id="enqForm" novalidate>
+      <select class="fld" name="req" id="reqType" aria-label="What do you need?"><option value="general">General enquiry</option><option value="viewing">Book a viewing</option><option value="sell">Sell or rent out my property</option></select>
+      <div class="two" id="viewFields" hidden><label class="l">Preferred day *<input class="fld" type="date" name="vdate"></label><label class="l">Preferred time<select class="fld" name="vtime"><option>Morning</option><option>Afternoon</option><option>Any time</option></select></label></div>
+      <div class="two" id="sellFields" hidden><input class="fld" name="sloc" placeholder="Property location *" maxlength="120"><input class="fld" name="sprice" placeholder="Asking price (optional)" maxlength="60"></div>
       <div class="two"><input class="fld" name="name" placeholder="Your name *" data-i18n-ph="form.name" required maxlength="120" autocomplete="name"><input class="fld" name="phone" placeholder="Phone / WhatsApp *" data-i18n-ph="form.phone" required maxlength="40" autocomplete="tel"></div>
       <input class="fld" name="email" type="email" placeholder="Email (optional)" data-i18n-ph="form.email" maxlength="200" autocomplete="email">
       <input class="fld" name="propertyTitle" id="enqProp" placeholder="Property of interest (optional)" data-i18n-ph="form.prop" maxlength="200">
-      <textarea class="fld" name="message" placeholder="How can we help? *" data-i18n-ph="form.msg" required maxlength="2000"></textarea>
+      <textarea class="fld" name="message" placeholder="How can we help? *" data-i18n-ph="form.msg" required maxlength="1600"></textarea>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit" id="enqBtn" data-i18n="form.send">Send enquiry</button>
       <div class="err" id="enqErr" role="alert"></div>
@@ -344,6 +362,7 @@ const DEFAULTS = {
   aboutTitle: 'Helping you make your next property move.',
   aboutText: 'We connect property seekers with land and real estate opportunities, offering clear communication and support throughout the enquiry process.\n\nWhether you are searching for a plot of land, a family home or a commercial space, tell us what you need and we will discuss the options available.',
   aboutImageUrl: '',
+  buying: 'Enquire | Tell us the property you like and your budget.\nView | Visit the property with us and ask questions.\nVerify | Check the title and ownership at the land office, with a lawyer, before paying.\nPay and sign | Agree the terms, sign a written agreement and keep your receipts.',
   services: 'Land sales | Assistance finding land opportunities and arranging property enquiries and site visits.\nHouse sales | Explore residential property options and request information or a viewing.\nProperty sourcing | Share your preferred location, budget and needs and we will look for suitable options.\nRentals | Find apartments, houses and commercial spaces available for rent.\nCommercial property | Enquire about business premises and investment property opportunities.\nViewing appointments | Arrange a suitable time to visit a property and ask questions in person.',
   faq: 'How do I arrange a viewing? | Message us on WhatsApp or send an enquiry with the property you like and your preferred day. We will confirm a time.\nWhat documents should I ask for before buying? | Ask to see the ownership documents (such as the land title) and have them checked at the land registry before paying. We can guide you on the next steps.\nCan I buy from outside the country? | Yes. Many clients enquire from abroad. We can share photos, videos and details by WhatsApp and arrange a viewing on your behalf.\nAre the prices negotiable? | Some are. Contact us about the property you like and we will confirm the current price and terms.',
   why: 'Clear Listings | Photos, price and location on every property\nExpert Guidance | Support from first enquiry to viewing\nBest Locations | Properties in sought-after areas\nResponsive Support | Reach us on WhatsApp or by phone',
@@ -579,7 +598,13 @@ function applyConfig() {
   const team = [1, 2, 3].map(i => ({ n: (c['team' + i + 'Name'] || '').trim(), r: (c['team' + i + 'Role'] || '').trim(), p: safeUrl(c['team' + i + 'Photo']) })).filter(m => m.n);
   $('#team').hidden = !team.length;
   $('#teamGrid').innerHTML = team.map(m => `<article class="member">${m.p ? `<img src="${esc(optImg(m.p, 400))}" alt="${esc(m.n)}" loading="lazy">` : `<span class="initial">${esc(m.n.charAt(0).toUpperCase())}</span>`}<h3>${esc(m.n)}</h3><p>${esc(m.r)}</p></article>`).join('');
-  /* services & faq */
+  /* services, buying steps, faq: one "Title | Text" per line; an empty box hides the section */
+  const pairs = v => String(v || '').split('\n').map(l => { const [a, ...b] = l.split('|'); return [a.trim(), b.join('|').trim()]; }).filter(x => x[0]);
+  const fill = (id, box, v, html) => { const list = pairs(v); $(id).hidden = !list.length; $(box).innerHTML = list.map(html).join(''); };
+  const card = ([a, b]) => `<h3>${esc(a)}</h3><p>${esc(b)}</p>`;
+  fill('#services', '#svcGrid', c.services, x => `<article class="info-card">${card(x)}</article>`);
+  fill('#buying', '#stepGrid', c.buying, x => `<li class="info-card">${card(x)}</li>`);
+  fill('#faq', '#faqList', c.faq, ([a, b]) => `<details class="qa"><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`);
   $('#ctaWa').href = waLink(cfgText('waMessage')); $('#ctaCall').href = telHref();
   /* contact */
   const items = [];
@@ -708,7 +733,7 @@ function openProp(id, skipHash) {
   if (p.video) items.push({ t: 'v', u: p.video });
   if (!items.length) items.push({ t: 'i', u: PLACEHOLDER });
   gal = { items, i: 0 };
-  const facts = [[t('f.type'), tv(p.type)], [t('f.purpose'), tv(p.purpose)], [t('f.status'), tv(p.status || 'Available')], [t('f.size'), p.size], [t('f.beds'), p.bedrooms], [t('f.baths'), p.bathrooms]].filter(([, v]) => v !== null && v !== undefined && v !== '');
+  const facts = [[t('f.type'), tv(p.type)], [t('f.purpose'), tv(p.purpose)], [t('f.status'), tv(p.status || 'Available')], [t('f.size'), p.size], ['Land title', p.tenure], [t('f.beds'), p.bedrooms], [t('f.baths'), p.bathrooms]].filter(([, v]) => v !== null && v !== undefined && v !== '');
   const msg = `${t('wa.hello')} ${p.title} (${p.location})`;
   $('#mbody').innerHTML = `<div class="gal" id="galMain"></div><div class="thumbs" id="galThumbs"></div>
   <div class="mcont"><div><div class="eyebrow">${esc(tv(p.purpose || ''))} · ${esc(tv(p.type || ''))}</div><h2>${esc(p.title)}</h2><div class="location" style="font-size:14px">${ico('pin')}${esc(p.location)}</div>${ratingBlock(p)}
@@ -720,9 +745,12 @@ function openProp(id, skipHash) {
     <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}"><svg class="ico-wa" viewBox="0 0 24 24"><use href="#waicon"/></svg> ${t('m.wa')}</a>
     ${S.cfg.email ? `<a class="btn outline" href="${esc(mailHref(p.title, msg))}">${ico('mail')} Email us</a>` : ''}
     <a class="btn" href="${telHref()}">${ico('phone')} ${t('m.call')}</a>
+    <button class="btn" id="mView" type="button">${ico('clock')} Book a viewing</button>
     <button class="btn outline" id="mEnq">${ico('mail')} ${t('m.enq')}</button><a class="btn outline" target="_blank" rel="noopener" href="${mapsUrl(p)}">${ico('pin')} Open in Google Maps</a><button class="btn outline" type="button" data-share="${esc(p.id)}">${ico('share')} Share this property</button></aside></div>`;
   drawGal();
-  $('#mEnq').onclick = () => { closeModal(); $('#enqProp').value = p.title; location.hash = '#contact'; };
+  $('#mEnq').onclick = () => { closeModal(); setRequest('general'); $('#enqProp').value = p.title; location.hash = '#contact'; };
+  $('#mView').onclick = () => { closeModal(); setRequest('viewing'); $('#enqProp').value = p.title; location.hash = '#contact'; };
+  if (p.status === 'Sold' || p.status === 'Rented') $('#mView').remove();
   const m = $('#modal'); m.hidden = false; m.scrollTop = 0; document.body.style.overflow = 'hidden'; $('#mclose').focus();
   if (!skipHash) history.replaceState(null, '', '#/p/' + p.id);
 }
@@ -767,10 +795,28 @@ addEventListener('scroll', onScroll, { passive: true });
 menu.onclick = () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); onScroll(); };
 $$('a', links).forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
+const setRequest = type => {
+  const f = $('#enqForm'); f.req.value = type; f.hidden = false; $('#enqOk').hidden = true;
+  $('#viewFields').hidden = type !== 'viewing'; $('#sellFields').hidden = type !== 'sell'; $('#enqProp').hidden = type === 'sell';
+  const d = new Date(); f.vdate.min = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  f.message.placeholder = type === 'general' ? 'How can we help? *' : type === 'sell' ? 'Describe the property: size, type, title (optional)' : 'Anything we should know? (optional)';
+};
+$('#reqType').addEventListener('change', e => setRequest(e.target.value));
+document.addEventListener('click', e => { if (!e.target.closest('[data-req="sell"]')) return; setRequest('sell'); $('#enqForm').scrollIntoView({ behavior: 'smooth' }); });
 $('#enqForm').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, err = $('#enqErr'); err.textContent = '';
   if (f.website.value) return; /* honeypot */
   const d = { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), propertyTitle: f.propertyTitle.value.trim(), propertyId: (S.props.find(p => p.title === f.propertyTitle.value.trim()) || {}).id || '', source: 'website' };
+  const req = f.req.value, note = d.message;
+  if (req === 'viewing') {
+    if (!d.propertyTitle) { err.textContent = 'Enter the property you want to view.'; return; }
+    if (!f.vdate.value || f.vdate.value < f.vdate.min) { err.textContent = 'Choose a viewing day from today onwards.'; return; }
+    d.message = `VIEWING REQUEST\nDay: ${f.vdate.value}\nTime: ${f.vtime.value}${note ? '\n' + note : ''}`;
+  } else if (req === 'sell') {
+    if (!f.sloc.value.trim()) { err.textContent = 'Enter the property location.'; return; }
+    d.propertyTitle = ''; d.propertyId = '';
+    d.message = `OWNER LISTING REQUEST\nLocation: ${f.sloc.value.trim()}\nAsking price: ${f.sprice.value.trim() || 'not given'}${note ? '\n' + note : ''}`;
+  }
   if (!d.name || !d.phone || !d.message) { err.textContent = t('form.err1'); return; }
   if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) { err.textContent = t('form.errEmail'); return; }
   const last = +(localStorage.getItem('el_last') || 0); if (Date.now() - last < 30000) { err.textContent = t('form.wait'); return; }
@@ -922,6 +968,7 @@ function openEditor(id) {
     <label class="l">Number of reviews<input class="fld" name="reviewCount" type="number" min="0" step="1" value="${v('reviewCount')}" placeholder="e.g. 12"></label></div>
     <div class="rp" id="ratePrev"></div><button type="button" class="btn outline sm" id="rateClear" style="margin-top:8px">Remove rating</button></div>
    <label class="l full">Google Maps link <span class="hint">(optional: open Google Maps → find the place → Share → Copy link)</span><input class="fld" name="mapLink" value="${v('mapLink')}" maxlength="400" placeholder="https://maps.app.goo.gl/…"></label>
+   <label class="l">Land title <span class="hint">(only if confirmed from the documents)</span><select class="fld" name="tenure"><option value="">Do not show</option>${['Freehold', 'Leasehold', 'Mailo', 'Customary'].map(x => `<option${p?.tenure === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
    <label class="l">Size <span class="hint">(plot size / floor area)</span><input class="fld" name="size" value="${v('size')}" maxlength="60" placeholder="e.g. 50 x 100 ft, 0.25 acre"></label>
    <div class="fgrid" style="gap:14px"><label class="l">Bedrooms<input class="fld" name="bedrooms" type="number" min="0" value="${v('bedrooms')}"></label><label class="l">Bathrooms<input class="fld" name="bathrooms" type="number" min="0" value="${v('bathrooms')}"></label></div>
    <label class="l full">Description<textarea class="fld" name="description" maxlength="5000" style="min-height:130px">${v('description')}</textarea></label>
@@ -969,7 +1016,7 @@ async function saveProperty(ev) {
   ev.preventDefault(); const f = ev.target, g = n => f.elements[n].value.trim(), err = $('#pferr'); err.textContent = '';
   if (!g('title') || !g('location')) { err.textContent = 'Title and location are required.'; return; }
   const num = n => g(n) === '' ? null : Number(g(n));
-  const data = { title: g('title'), type: g('type'), purpose: g('purpose'), status: g('status'), featured: f.featured.checked, published: f.published.checked, price: Number(g('price')) || 0, currency: g('currency'), priceNote: g('priceNote'), rating: (Number(g('rating')) >= 1 && Number(g('rating')) <= 5) ? Math.round(Number(g('rating')) * 10) / 10 : null, reviewCount: Math.max(0, Math.floor(Number(g('reviewCount')) || 0)), location: g('location'), mapLink: safeUrl(g('mapLink')), size: g('size'), bedrooms: num('bedrooms'), bathrooms: num('bathrooms'), description: g('description'), features: g('features').split(',').map(s => s.trim()).filter(Boolean), images: A.edit.images, video: A.edit.video || '' };
+  const data = { title: g('title'), type: g('type'), purpose: g('purpose'), status: g('status'), featured: f.featured.checked, published: f.published.checked, price: Number(g('price')) || 0, currency: g('currency'), priceNote: g('priceNote'), rating: (Number(g('rating')) >= 1 && Number(g('rating')) <= 5) ? Math.round(Number(g('rating')) * 10) / 10 : null, reviewCount: Math.max(0, Math.floor(Number(g('reviewCount')) || 0)), location: g('location'), mapLink: safeUrl(g('mapLink')), size: g('size'), tenure: g('tenure'), bedrooms: num('bedrooms'), bathrooms: num('bathrooms'), description: g('description'), features: g('features').split(',').map(s => s.trim()).filter(Boolean), images: A.edit.images, video: A.edit.video || '' };
   if (!CLOUD && Store.live && JSON.stringify(data).length > 900000) { err.textContent = 'Too many/large photos to store without Cloudinary. Remove some photos or set up Cloudinary (see Setup tab).'; return; }
   const b = $('#psave'); b.disabled = true; b.textContent = 'Saving…';
   try {
@@ -1008,6 +1055,7 @@ function tabBrand() {
    ${kv('whyTitle', 'Why-us heading', 'maxlength="60"')}<label class="l">Why-us paragraph<textarea class="fld" data-k="whyText" maxlength="240" style="min-height:70px">${esc(c.whyText || '')}</textarea></label>
    <label class="l full">Why-us cards <span class="hint">(4 lines, written as Title | Description)</span><textarea class="fld" data-k="why" style="min-height:120px">${esc(c.why || '')}</textarea></label></div></div>
   <div class="card"><h3>About us</h3><div class="fgrid">${kv('aboutTitle', 'Heading')}<span></span><label class="l full">Text<textarea class="fld" data-k="aboutText" style="min-height:140px">${esc(c.aboutText || '')}</textarea></label>${mediaField('aboutImageUrl', 'About image', 'image', 'branding', '')}</div></div>
+  <div class="card"><h3>Services, buying steps & questions</h3><p class="sub">One per line, written as Title | Text. Empty a box to hide that section.</p><div class="fgrid">${[['services', 'Our services'], ['buying', 'How buying works'], ['faq', 'Common questions']].map(([k, n]) => `<label class="l full">${n}<textarea class="fld" data-k="${k}" style="min-height:150px">${esc(c[k] || '')}</textarea></label>`).join('')}</div></div>
   <div class="card"><h3>Our team</h3><p class="sub">Add up to 3 people. The section stays hidden until you enter a name. Get each person's permission before adding their photo.</p><div class="fgrid">${[1, 2, 3].map(i => `${kv('team' + i + 'Name', 'Person ' + i + ' — name', 'maxlength="60"')}${kv('team' + i + 'Role', 'Person ' + i + ' — role', 'maxlength="60" placeholder="e.g. Director"')}${mediaField('team' + i + 'Photo', 'Person ' + i + ' — photo', 'image', 'team', '(clear, square photo works best)')}`).join('')}</div></div>
   <div class="card"><h3>Social media</h3><p class="sub">Paste full links (https://…). Leave blank to hide.</p><div class="fgrid">${kv('facebook', 'Facebook')}${kv('instagram', 'Instagram')}${kv('tiktok', 'TikTok')}${kv('x', 'X (Twitter)')}${kv('youtube', 'YouTube')}</div></div>
   <div class="card"><h3>Visitor tracking <span class="hint" style="font-weight:400">(optional)</span></h3><p class="sub">See how many people visit. Paste your Google Analytics ID (looks like G-XXXXXXXXXX) and/or your Facebook Pixel ID (numbers only). Leave blank to turn off.</p><div class="fgrid">${kv('gaId', 'Google Analytics ID', 'placeholder="G-XXXXXXXXXX" maxlength="20"')}${kv('fbPixelId', 'Facebook Pixel ID', 'placeholder="1234567890" maxlength="20" inputmode="numeric"')}</div></div>
