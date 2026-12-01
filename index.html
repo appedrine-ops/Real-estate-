@@ -195,6 +195,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 .sellbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}.sellbox p{margin:0;color:var(--muted)}
 .qa{background:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:14px 18px;margin-top:12px}.qa summary{cursor:pointer;font-weight:700}.qa p{margin:10px 0 0;font-size:14px;color:var(--muted)}
 #viewFields[hidden],#sellFields[hidden],#enqProp[hidden]{display:none}
+.property .psub{font-size:13px;color:var(--muted);margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -370,7 +371,7 @@ const DEFAULTS = {
   facebook: '', instagram: '', tiktok: '', x: '', youtube: '',
   waFloating: true, waMessage: 'Hello, I would like to enquire about your properties.',
   displayCurrency: 'asListed',
-  rates: { USD: 3600, EUR: 4100, GBP: 4800, JPY: 24 }
+  rates: { USD: 4315, EUR: 4100, GBP: 4800, JPY: 24 }
 };
 const DEMO_PROPS = [
   { title: 'Residential plot — sample listing', type: 'Land', purpose: 'For sale', status: 'Available', featured: true, published: true, rating: 4.8, reviewCount: 12, price: 85000000, currency: 'UGX', priceNote: '', location: 'Add actual location', size: '50 x 100 ft', bedrooms: null, bathrooms: null, description: 'Demonstration entry. Replace with verified land details.', features: ['Title available', 'Road access'], images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80'], video: '' },
@@ -488,7 +489,11 @@ function priceParts(p) {
   const own = p.currency || 'UGX', d = 'asListed';
   if (!p.price) return { main: t('price.req'), sub: '' };
   const note = p.priceNote ? ` <small>${esc(p.priceNote)}</small>` : '';
-  if (d === 'asListed' || d === own || !S.rates[own] || !S.rates[d]) return { main: money(p.price, own) + note, sub: '' };
+  if (d === 'asListed' || d === own || !S.rates[own] || !S.rates[d]) {
+    /* converter: shilling prices also show dollars, dollar prices also show shillings */
+    const to = own === 'USD' ? 'UGX' : 'USD';
+    return { main: money(p.price, own) + note, sub: S.rates[own] && S.rates[to] ? '≈ ' + money(conv(p.price, own, to), to) + ' (approx.)' : '' };
+  }
   return { main: '≈ ' + money(conv(p.price, own, d), d) + note, sub: t('price.listed') + ' ' + money(p.price, own) };
 }
 function videoEmbed(url) {
@@ -566,7 +571,7 @@ const whenNear = (el, job) => { if (!io) return job(); jobs.set(el, job); io.uno
 function applyConfig() {
   const c = S.cfg; applyLang();
   $$('[data-ico]').forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico); });
-  S.rates = { UGX: 1, ...(c.rates || {}) };
+  S.rates = { UGX: 1, ...DEFAULTS.rates, ...(c.rates || {}) };
   const acc = /^#[0-9a-f]{6}$/i.test(c.accent) && lum(c.accent) < .9 ? c.accent : DEFAULTS.accent; /* near-white would be invisible */
   const r = document.documentElement.style; r.setProperty('--gold', acc); r.setProperty('--gold2', mixWhite(acc, .4)); r.setProperty('--ink', lum(acc) > .6 ? '#21172a' : '#ffffff');
   document.title = `${c.name} | Property Sales & Real Estate`;
@@ -691,7 +696,7 @@ function cardHTML(p) {
   return `<article class="property${closed ? ' closed' : ''}"><div class="photo" data-open="${esc(p.id)}"><img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="700" height="525">
     <span class="tag${rent ? ' rent' : ''}">${esc(tv(p.purpose || 'For sale'))}</span>${p.featured ? `<span class="tag feat">${ico('star')}${t('card.feat')}</span>` : ''}${p.video ? `<span class="tag vid">${ico('play')}${t('card.video')}</span>` : ''}${closed ? `<div class="ribbon">${esc(tv(p.status))}</div>` : ''}
     <button class="heart${fav ? ' on' : ''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save ${esc(p.title)}">${ico('heart')}</button></div>
-    <div class="details"><h3>${esc(p.title)}</h3><div class="location">${ico('pin')}${esc(p.location)}</div>${ratingBlock(p)}<div class="cprice${rent ? ' rent' : ''}">${pr.main}</div><div class="meta">${meta}</div>
+    <div class="details"><h3>${esc(p.title)}</h3><div class="location">${ico('pin')}${esc(p.location)}</div>${ratingBlock(p)}<div class="cprice${rent ? ' rent' : ''}">${pr.main}</div>${pr.sub ? `<div class="psub">${pr.sub}</div>` : ''}<div class="meta">${meta}</div>
     <div class="cardact"><button class="vbtn" type="button" data-open="${esc(p.id)}">View Details ${ico('arrow')}</button>
     <a class="rbtn" href="${telHref()}" aria-label="Call us about ${esc(p.title)}">${ico('phone')}</a>
     <a class="rbtn wa" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(p.title)}" href="${waLink(t('wa.hello') + ' ' + p.title)}"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20"><use href="#waicon"/></svg></a>
@@ -1055,6 +1060,7 @@ function tabBrand() {
    ${kv('whyTitle', 'Why-us heading', 'maxlength="60"')}<label class="l">Why-us paragraph<textarea class="fld" data-k="whyText" maxlength="240" style="min-height:70px">${esc(c.whyText || '')}</textarea></label>
    <label class="l full">Why-us cards <span class="hint">(4 lines, written as Title | Description)</span><textarea class="fld" data-k="why" style="min-height:120px">${esc(c.why || '')}</textarea></label></div></div>
   <div class="card"><h3>About us</h3><div class="fgrid">${kv('aboutTitle', 'Heading')}<span></span><label class="l full">Text<textarea class="fld" data-k="aboutText" style="min-height:140px">${esc(c.aboutText || '')}</textarea></label>${mediaField('aboutImageUrl', 'About image', 'image', 'branding', '')}</div></div>
+  <div class="card"><h3>Dollar converter</h3><p class="sub">Prices also show an approximate dollar amount. Update this rate regularly.</p><div class="fgrid"><label class="l">1 US dollar = how many UGX?<input class="fld" data-rate="USD" type="number" min="1" step="1" inputmode="numeric" value="${esc((c.rates || {}).USD || DEFAULTS.rates.USD)}"></label></div></div>
   <div class="card"><h3>Services, buying steps & questions</h3><p class="sub">One per line, written as Title | Text. Empty a box to hide that section.</p><div class="fgrid">${[['services', 'Our services'], ['buying', 'How buying works'], ['faq', 'Common questions']].map(([k, n]) => `<label class="l full">${n}<textarea class="fld" data-k="${k}" style="min-height:150px">${esc(c[k] || '')}</textarea></label>`).join('')}</div></div>
   <div class="card"><h3>Our team</h3><p class="sub">Add up to 3 people. The section stays hidden until you enter a name. Get each person's permission before adding their photo.</p><div class="fgrid">${[1, 2, 3].map(i => `${kv('team' + i + 'Name', 'Person ' + i + ' — name', 'maxlength="60"')}${kv('team' + i + 'Role', 'Person ' + i + ' — role', 'maxlength="60" placeholder="e.g. Director"')}${mediaField('team' + i + 'Photo', 'Person ' + i + ' — photo', 'image', 'team', '(clear, square photo works best)')}`).join('')}</div></div>
   <div class="card"><h3>Social media</h3><p class="sub">Paste full links (https://…). Leave blank to hide.</p><div class="fgrid">${kv('facebook', 'Facebook')}${kv('instagram', 'Instagram')}${kv('tiktok', 'TikTok')}${kv('x', 'X (Twitter)')}${kv('youtube', 'YouTube')}</div></div>
