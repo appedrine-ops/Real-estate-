@@ -183,6 +183,11 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 /* edge changes colour while tapped */
 :is(.rbtn,.vbtn,.heart,.iconbtn,.menu,.btn,.pill,.cat,.hstat,.wafloat,.light .viewall){-webkit-tap-highlight-color:transparent;transition:border-color .35s,box-shadow .35s,transform .15s}
 :is(.rbtn,.rbtn.wa,.vbtn,.heart,.iconbtn,.menu,.btn,.pill,.cat,.hstat,.hstat.wa,.wafloat,.light .viewall):active{border-color:#8a5a00;box-shadow:0 0 0 3px #d4a84f80;transform:scale(.97);transition-duration:0s}
+.teamgrid{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.member{width:230px;max-width:100%;flex:1 1 150px;max-width:260px;text-align:center;background:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:22px 14px}
+.member img,.member .initial{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 12px;display:grid;place-items:center}
+.member .initial{font:700 38px var(--serif);background:#fff3d6;color:#9a6b12}
+.member h3{margin:0;font:700 16px var(--serif)}.member p{margin:4px 0 0;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -244,6 +249,8 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
   <div class="checks"><span data-i18n="check1">Responsive property enquiries</span><span data-i18n="check2">Viewing coordination</span><span data-i18n="check3">Clear property information</span><span data-i18n="check4">Buyer and seller support</span></div>
   <a class="btn" href="#contact" data-i18n="about.btn">Get in touch</a></div>
 </div></section>
+
+<section class="sec light" id="team" hidden><div class="wrap"><div class="eyebrow">Our team</div><h2 class="h2">Meet the people you will deal with</h2><div class="teamgrid" id="teamGrid"></div></div></section>
 
 <section class="sec" id="contact"><div class="wrap"><div class="cgrid">
   <div class="cbox">
@@ -568,6 +575,10 @@ function applyConfig() {
   whenNear($('#why'), () => { $('#why').style.backgroundImage = `linear-gradient(90deg,#0f0c18f2 10%,#0f0c18a8 70%),url("${sized(img, small ? 800 : 1400)}")`; });
   /* about */
   whenNear($('#aboutImg'), () => { $('#aboutImg').style.backgroundImage = `url("${sized(safeUrl(c.aboutImageUrl) || img, 800)}")`; });
+  /* team: shown only once a name is filled in */
+  const team = [1, 2, 3].map(i => ({ n: (c['team' + i + 'Name'] || '').trim(), r: (c['team' + i + 'Role'] || '').trim(), p: safeUrl(c['team' + i + 'Photo']) })).filter(m => m.n);
+  $('#team').hidden = !team.length;
+  $('#teamGrid').innerHTML = team.map(m => `<article class="member">${m.p ? `<img src="${esc(optImg(m.p, 400))}" alt="${esc(m.n)}" loading="lazy">` : `<span class="initial">${esc(m.n.charAt(0).toUpperCase())}</span>`}<h3>${esc(m.n)}</h3><p>${esc(m.r)}</p></article>`).join('');
   /* services & faq */
   $('#ctaWa').href = waLink(cfgText('waMessage')); $('#ctaCall').href = telHref();
   /* contact */
@@ -988,6 +999,7 @@ function tabBrand() {
    ${kv('whyTitle', 'Why-us heading', 'maxlength="60"')}<label class="l">Why-us paragraph<textarea class="fld" data-k="whyText" maxlength="240" style="min-height:70px">${esc(c.whyText || '')}</textarea></label>
    <label class="l full">Why-us cards <span class="hint">(4 lines, written as Title | Description)</span><textarea class="fld" data-k="why" style="min-height:120px">${esc(c.why || '')}</textarea></label></div></div>
   <div class="card"><h3>About us</h3><div class="fgrid">${kv('aboutTitle', 'Heading')}<span></span><label class="l full">Text<textarea class="fld" data-k="aboutText" style="min-height:140px">${esc(c.aboutText || '')}</textarea></label>${mediaField('aboutImageUrl', 'About image', 'image', 'branding', '')}</div></div>
+  <div class="card"><h3>Our team</h3><p class="sub">Add up to 3 people. The section stays hidden until you enter a name. Get each person's permission before adding their photo.</p><div class="fgrid">${[1, 2, 3].map(i => `${kv('team' + i + 'Name', 'Person ' + i + ' — name', 'maxlength="60"')}${kv('team' + i + 'Role', 'Person ' + i + ' — role', 'maxlength="60" placeholder="e.g. Director"')}${mediaField('team' + i + 'Photo', 'Person ' + i + ' — photo', 'image', 'team', '(clear, square photo works best)')}`).join('')}</div></div>
   <div class="card"><h3>Social media</h3><p class="sub">Paste full links (https://…). Leave blank to hide.</p><div class="fgrid">${kv('facebook', 'Facebook')}${kv('instagram', 'Instagram')}${kv('tiktok', 'TikTok')}${kv('x', 'X (Twitter)')}${kv('youtube', 'YouTube')}</div></div>
   <div class="card"><h3>Visitor tracking <span class="hint" style="font-weight:400">(optional)</span></h3><p class="sub">See how many people visit. Paste your Google Analytics ID (looks like G-XXXXXXXXXX) and/or your Facebook Pixel ID (numbers only). Leave blank to turn off.</p><div class="fgrid">${kv('gaId', 'Google Analytics ID', 'placeholder="G-XXXXXXXXXX" maxlength="20"')}${kv('fbPixelId', 'Facebook Pixel ID', 'placeholder="1234567890" maxlength="20" inputmode="numeric"')}</div></div>
   <div class="sticky" style="bottom:0;background:#0b0911;padding:14px 0"><span class="err" id="bferr" style="margin-right:auto;align-self:center"></span><button class="btn" id="bsave">Save changes</button></div></form>`);
@@ -1016,7 +1028,7 @@ async function saveBrand(e) {
   if (!CLOUD && Store.live && JSON.stringify(out).length > 900000) { err.textContent = 'Images are too large to store without Cloudinary. Use smaller images or links.'; return; }
   const b = $('#bsave'); b.disabled = true; b.textContent = 'Saving…';
   try {
-    const oldMedia = ['logoUrl', 'heroVideoUrl', 'heroImageUrl', 'aboutImageUrl'].map(k => S.cfg[k]).filter(Boolean);
+    const oldMedia = ['logoUrl', 'heroVideoUrl', 'heroImageUrl', 'aboutImageUrl', 'team1Photo', 'team2Photo', 'team3Photo'].map(k => S.cfg[k]).filter(Boolean);
     await Store.saveConfig(out); Object.assign(S.cfg, out); S.display = S.cfg.displayCurrency || 'asListed'; applyConfig(); renderProps();
     for (const u of oldMedia) if (!Object.values(out).includes(u)) await Store.deleteFile(u);
     toast('Saved — your website is updated'); drawAdmin();
