@@ -134,7 +134,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;background:#0b0911}.foot{
 .abar{position:sticky;top:0;z-index:20;background:#120e1d;border-bottom:1px solid var(--line)}.abar .in{display:flex;justify-content:space-between;align-items:center;gap:10px;height:64px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.tabs button{flex:none;background:transparent;border:1px solid transparent;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}.tabs button.on{background:#e8bd6820;color:var(--gold2);border-color:var(--line)}
 .apage{padding:24px 0 80px}.tabs button{display:inline-flex;align-items:center;gap:8px}.tabs .ic{width:16px;height:16px}
-.rating{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px}.rating-stars{color:var(--gold);letter-spacing:1px;font-size:15px}.rating-number{color:var(--cream);font-size:12px}.rating-count{color:var(--muted);font-size:11px}
+.rating{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:12px;flex-wrap:wrap}
+.rating-number{background:var(--gold);color:#1d1526;font-weight:800;font-size:12px;line-height:1;padding:5px 8px;border-radius:8px}
+.stars{display:inline-flex;gap:2px}.st{position:relative;display:inline-block;width:16px;height:16px}.st svg{position:absolute;inset:0;width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.6}.st .fill{position:absolute;inset:0;overflow:hidden}.st .fill svg{fill:var(--gold)}
+.rating-count{color:var(--muted);font-size:12px}
+.tag .ic{width:12px;height:12px;margin-right:4px;vertical-align:-2px}.tag svg{fill:currentColor}
+.ratebox{grid-column:1/-1;border:1px solid var(--gold);background:#e8bd6812;border-radius:14px;padding:16px}.ratebox h4{margin:0 0 4px;display:flex;align-items:center;gap:8px;font-size:15px}.ratebox h4 .ic{width:18px;height:18px;color:var(--gold)}.ratebox p{margin:0 0 12px;font-size:12px;color:var(--muted)}.ratebox .rp{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:30px}
+.pickstars{display:flex;gap:6px}.pickstars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}.pickstars button.on{border-color:var(--gold);color:var(--gold);background:#e8bd6820}.pickstars button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}.pickstars button.on svg{fill:currentColor}
+.btn .ic,.abtn .ic{width:16px;height:16px;margin-right:6px;vertical-align:-3px}.btn{display:inline-flex;align-items:center;justify-content:center}
+.watip{text-decoration:none;color:inherit;cursor:pointer}a.hstat{text-decoration:none;color:inherit}
+.prow .rating{margin:4px 0 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}.card h3{margin:0 0 4px;font-size:16px}.card .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
 .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.fgrid .full{grid-column:1/-1}
 .fgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -200,7 +209,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
   <div class="pills" id="pills">
     <button class="pill" data-pf="all" type="button">All</button><button class="pill" data-pf="purpose=For sale" type="button">For sale</button><button class="pill" data-pf="purpose=For rent" type="button">For rent</button><span class="pillsep"></span>
     <button class="pill" data-pf="type=Land" type="button">Land</button><button class="pill" data-pf="type=House" type="button">Houses</button><button class="pill" data-pf="type=Apartment" type="button">Apartments</button><button class="pill" data-pf="type=Commercial" type="button">Commercial</button><span class="pillsep"></span>
-    <button class="pill" data-pf="saved" type="button" id="savedPill">♥ Saved</button>
+    <button class="pill" data-pf="saved" type="button" id="savedPill"><i class="ic" data-ico="heart"></i> Saved</button>
   </div>
   <div class="grid" id="propertyGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   <div class="empty" id="empty">No matching properties found.</div>
@@ -244,10 +253,10 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 <footer><div class="wrap"><div class="foot">
   <div><a class="brand" href="#home"><span class="mark brandlogo">E</span><span class="bname"><span data-t="name"></span><small data-t="tagline"></small></span></a><p style="margin-top:12px" data-i18n="foot.desc">Professional property enquiries for land, houses and real estate opportunities.</p><div class="soc" id="fsoc" style="margin-top:14px"></div></div>
   <div class="footlinks"><a href="#home">Home</a><a href="#listings">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-</div><div class="copy"><span>© <span id="year"></span> <span data-t="name"></span>. <span data-i18n="foot.rights">All rights reserved.</span></span><a href="#admin" style="opacity:.85;border:1px solid var(--line);padding:4px 12px;border-radius:99px">🔒 Admin login</a></div></div></footer>
+</div><div class="copy"><span>© <span id="year"></span> <span data-t="name"></span>. <span data-i18n="foot.rights">All rights reserved.</span></span><a href="#admin" style="opacity:.85;border:1px solid var(--line);padding:4px 12px;border-radius:99px;display:inline-flex;align-items:center;gap:6px"><i class="ic" data-ico="lock"></i> Admin login</a></div></div></footer>
 
 <a class="wafloat" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" hidden><svg viewBox="0 0 24 24"><use href="#waicon"/></svg></a>
-<div class="watip" id="waTip" hidden data-i18n="wa.tip">Chat with us on WhatsApp</div>
+<a class="watip" id="waTip" target="_blank" rel="noopener" hidden data-i18n="wa.tip">Chat with us on WhatsApp</a>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Property details"><div class="mbox"><button class="mclose" id="mclose" aria-label="Close">×</button><div id="mbody"></div></div></div>
 </div>
@@ -319,10 +328,10 @@ const DEFAULTS = {
   rates: { USD: 3600, EUR: 4100, GBP: 4800, JPY: 24 }
 };
 const DEMO_PROPS = [
-  { title: 'Residential plot — sample listing', type: 'Land', purpose: 'For sale', status: 'Available', featured: true, published: true, price: 85000000, currency: 'UGX', priceNote: '', location: 'Add actual location', size: '50 x 100 ft', bedrooms: null, bathrooms: null, description: 'Demonstration entry. Replace with verified land details.', features: ['Title available', 'Road access'], images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80'], video: '' },
-  { title: 'Modern family home — sample listing', type: 'House', purpose: 'For sale', status: 'Available', featured: true, published: true, price: 650000000, currency: 'UGX', priceNote: 'Negotiable', location: 'Add actual location', size: '0.25 acre', bedrooms: 4, bathrooms: 3, description: 'Demonstration entry. Replace with verified house details.', features: ['Gated', 'Parking', 'Water tank'], images: [IMG_HOUSE], video: '' },
-  { title: 'Commercial building — sample listing', type: 'Commercial', purpose: 'For sale', status: 'Available', featured: false, published: true, price: 180000, currency: 'USD', priceNote: '', location: 'Add actual location', size: '320 sqm', bedrooms: null, bathrooms: 2, description: 'Demonstration entry. Replace with verified commercial property details.', features: ['Main road frontage'], images: ['https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80'], video: '' },
-  { title: '2-bedroom apartment — sample listing', type: 'Apartment', purpose: 'For rent', status: 'Available', featured: false, published: true, price: 1800000, currency: 'UGX', priceNote: 'per month', location: 'Add actual location', size: '90 sqm', bedrooms: 2, bathrooms: 2, description: 'Demonstration entry. Replace with a real rental.', features: ['Security', 'Parking'], images: [IMG_HOUSE], video: '' }
+  { title: 'Residential plot — sample listing', type: 'Land', purpose: 'For sale', status: 'Available', featured: true, published: true, rating: 4.8, reviewCount: 12, price: 85000000, currency: 'UGX', priceNote: '', location: 'Add actual location', size: '50 x 100 ft', bedrooms: null, bathrooms: null, description: 'Demonstration entry. Replace with verified land details.', features: ['Title available', 'Road access'], images: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80'], video: '' },
+  { title: 'Modern family home — sample listing', type: 'House', purpose: 'For sale', status: 'Available', featured: true, published: true, rating: 4.6, reviewCount: 9, price: 650000000, currency: 'UGX', priceNote: 'Negotiable', location: 'Add actual location', size: '0.25 acre', bedrooms: 4, bathrooms: 3, description: 'Demonstration entry. Replace with verified house details.', features: ['Gated', 'Parking', 'Water tank'], images: [IMG_HOUSE], video: '' },
+  { title: 'Commercial building — sample listing', type: 'Commercial', purpose: 'For sale', status: 'Available', featured: false, published: true, rating: 4.5, reviewCount: 6, price: 180000, currency: 'USD', priceNote: '', location: 'Add actual location', size: '320 sqm', bedrooms: null, bathrooms: 2, description: 'Demonstration entry. Replace with verified commercial property details.', features: ['Main road frontage'], images: ['https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80'], video: '' },
+  { title: '2-bedroom apartment — sample listing', type: 'Apartment', purpose: 'For rent', status: 'Available', featured: false, published: true, rating: 4.9, reviewCount: 15, price: 1800000, currency: 'UGX', priceNote: 'per month', location: 'Add actual location', size: '90 sqm', bedrooms: 2, bathrooms: 2, description: 'Demonstration entry. Replace with a real rental.', features: ['Security', 'Parking'], images: [IMG_HOUSE], video: '' }
 ];
 const PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='#302440'/><text x='200' y='160' font-size='18' fill='#8f859d' text-anchor='middle' font-family='sans-serif'>No photo yet</text></svg>");
 
@@ -398,7 +407,7 @@ let Store, connectFailed = false;
 try { Store = LIVE ? await makeFirebase() : makeLocal(true); }
 catch (e) { console.error(e); connectFailed = true; Store = makeLocal(false); }
 
-const I18N = {"en": {"nav.props": "Properties", "nav.services": "Services", "nav.about": "About", "nav.faq": "FAQ", "nav.contact": "Contact", "nav.enquire": "Enquire now ↗", "menu": "Menu", "cur.asListed": "Price: as listed", "hero.explore": "Explore properties ↓", "hero.wa": "WhatsApp us", "search.ph": "Search location or property", "type.all": "All property types", "purpose.all": "Sale or rent", "budget.any": "Any budget (UGX)", "b.50": "Up to 50M", "b.100": "Up to 100M", "b.250": "Up to 250M", "b.500": "Up to 500M", "b.1000": "Up to 1 Billion", "search.btn": "Search", "list.eyebrow": "Featured opportunities", "list.title": "Explore available properties", "list.sub": "Browse the catalogue and contact us for verified details, documentation and viewing arrangements.", "sort": "Sort", "sort.featured": "Featured first", "sort.new": "Newest", "sort.low": "Price: low to high", "sort.high": "Price: high to low", "empty.none": "No matching properties found. Try another search or contact us for assistance.", "empty.noprops": "New properties are being added. Contact us on WhatsApp to hear about current opportunities.", "empty.err": "We could not load properties right now. Please refresh, or contact us directly.", "rate.note": "Converted prices are approximate and for guidance only; the listed currency applies.", "svc.eyebrow": "What we do", "svc.title": "Real estate services", "svc.sub": "Practical support for people looking to buy, sell, rent or invest in property.", "step1.t": "Tell us what you need", "step1.d": "Share your location, budget and property type by WhatsApp, call or the form below.", "step2.t": "We shortlist options", "step2.d": "We send suitable properties with photos, prices and location details.", "step3.t": "Visit and decide", "step3.d": "Book a viewing, ask your questions and take the next step with confidence.", "about.eyebrow": "A personal approach to property", "check1": "Responsive property enquiries", "check2": "Viewing coordination", "check3": "Clear property information", "check4": "Buyer and seller support", "about.btn": "Get in touch", "faq.eyebrow": "Good to know", "faq.title": "Frequently asked questions", "contact.eyebrow": "Let's talk property", "contact.title": "Looking to buy, sell or rent?", "contact.sub": "Tell us what you are looking for. Contact us directly, or send an enquiry and we will get back to you.", "form.title": "Send an enquiry", "form.name": "Your name *", "form.phone": "Phone / WhatsApp *", "form.email": "Email (optional)", "form.prop": "Property of interest (optional)", "form.msg": "How can we help? *", "form.send": "Send enquiry", "form.sending": "Sending…", "form.err1": "Please fill in your name, phone and message.", "form.errEmail": "Please enter a valid email or leave it blank.", "form.wait": "Please wait a moment before sending another enquiry.", "form.fail": "Sorry, we could not send that. Please message us on WhatsApp instead.", "form.ok": "Thank you! Your enquiry has been received.", "form.okwa": "Continue on WhatsApp ↗", "foot.desc": "Professional property enquiries for land, houses and real estate opportunities.", "foot.rights": "All rights reserved.", "wa.tip": "Chat with us on WhatsApp", "wa.hello": "Hello, I would like more information about:", "card.view": "View details", "card.feat": "★ Featured", "card.video": "▶ Video", "bed": "bed", "bath": "bath", "price.req": "Price on request", "price.listed": "Listed at", "m.about": "About this property", "m.features": "Features", "m.location": "Location", "m.wa": "Enquire on WhatsApp", "m.call": "☎ Call us", "m.enq": "✉ Send an enquiry", "m.share": "⤴ Share this property", "m.copied": "Link copied", "f.type": "Type", "f.purpose": "Purpose", "f.status": "Status", "f.size": "Size", "f.beds": "Bedrooms", "f.baths": "Bathrooms", "trust.props": "Properties listed", "trust.types": "Property types", "trust.wa": "WhatsApp enquiries", "v.Land": "Land", "v.House": "House", "v.Apartment": "Apartment", "v.Commercial": "Commercial", "v.Rental": "Rental", "v.For sale": "For sale", "v.For rent": "For rent", "v.Available": "Available", "v.Under offer": "Under offer", "v.Sold": "Sold", "v.Rented": "Rented"}};
+const I18N = {"en": {"nav.props": "Properties", "nav.services": "Services", "nav.about": "About", "nav.faq": "FAQ", "nav.contact": "Contact", "nav.enquire": "Enquire now ↗", "menu": "Menu", "cur.asListed": "Price: as listed", "hero.explore": "Explore properties ↓", "hero.wa": "WhatsApp us", "search.ph": "Search location or property", "type.all": "All property types", "purpose.all": "Sale or rent", "budget.any": "Any budget (UGX)", "b.50": "Up to 50M", "b.100": "Up to 100M", "b.250": "Up to 250M", "b.500": "Up to 500M", "b.1000": "Up to 1 Billion", "search.btn": "Search", "list.eyebrow": "Featured opportunities", "list.title": "Explore available properties", "list.sub": "Browse the catalogue and contact us for verified details, documentation and viewing arrangements.", "sort": "Sort", "sort.featured": "Featured first", "sort.new": "Newest", "sort.low": "Price: low to high", "sort.high": "Price: high to low", "empty.none": "No matching properties found. Try another search or contact us for assistance.", "empty.noprops": "New properties are being added. Contact us on WhatsApp to hear about current opportunities.", "empty.err": "We could not load properties right now. Please refresh, or contact us directly.", "rate.note": "Converted prices are approximate and for guidance only; the listed currency applies.", "svc.eyebrow": "What we do", "svc.title": "Real estate services", "svc.sub": "Practical support for people looking to buy, sell, rent or invest in property.", "step1.t": "Tell us what you need", "step1.d": "Share your location, budget and property type by WhatsApp, call or the form below.", "step2.t": "We shortlist options", "step2.d": "We send suitable properties with photos, prices and location details.", "step3.t": "Visit and decide", "step3.d": "Book a viewing, ask your questions and take the next step with confidence.", "about.eyebrow": "A personal approach to property", "check1": "Responsive property enquiries", "check2": "Viewing coordination", "check3": "Clear property information", "check4": "Buyer and seller support", "about.btn": "Get in touch", "faq.eyebrow": "Good to know", "faq.title": "Frequently asked questions", "contact.eyebrow": "Let's talk property", "contact.title": "Looking to buy, sell or rent?", "contact.sub": "Tell us what you are looking for. Contact us directly, or send an enquiry and we will get back to you.", "form.title": "Send an enquiry", "form.name": "Your name *", "form.phone": "Phone / WhatsApp *", "form.email": "Email (optional)", "form.prop": "Property of interest (optional)", "form.msg": "How can we help? *", "form.send": "Send enquiry", "form.sending": "Sending…", "form.err1": "Please fill in your name, phone and message.", "form.errEmail": "Please enter a valid email or leave it blank.", "form.wait": "Please wait a moment before sending another enquiry.", "form.fail": "Sorry, we could not send that. Please message us on WhatsApp instead.", "form.ok": "Thank you! Your enquiry has been received.", "form.okwa": "Continue on WhatsApp ↗", "foot.desc": "Professional property enquiries for land, houses and real estate opportunities.", "foot.rights": "All rights reserved.", "wa.tip": "Chat with us on WhatsApp", "wa.hello": "Hello, I would like more information about:", "card.view": "View details", "card.feat": "Featured", "card.video": "Video", "bed": "bed", "bath": "bath", "price.req": "Price on request", "price.listed": "Listed at", "m.about": "About this property", "m.features": "Features", "m.location": "Location", "m.wa": "Enquire on WhatsApp", "m.call": "Call us", "m.enq": "Send an enquiry", "m.share": "Share this property", "m.copied": "Link copied", "f.type": "Type", "f.purpose": "Purpose", "f.status": "Status", "f.size": "Size", "f.beds": "Bedrooms", "f.baths": "Bathrooms", "trust.props": "Properties listed", "trust.types": "Property types", "trust.wa": "WhatsApp enquiries", "v.Land": "Land", "v.House": "House", "v.Apartment": "Apartment", "v.Commercial": "Commercial", "v.Rental": "Rental", "v.For sale": "For sale", "v.For rent": "For rent", "v.Available": "Available", "v.Under offer": "Under offer", "v.Sold": "Sold", "v.Rented": "Rented"}};
 Object.assign(I18N.en, {"nav.home": "Home", "scroll": "Scroll", "trust.cur": "Price currencies", "why.eyebrow": "Why choose us", "why.title": "We care about your property journey", "cta.title": "Ready to find your property?", "cta.sub": "Message us today and we will help you take the next step.", "cta.btn": "Enquire now", "test.eyebrow": "What clients say", "foot.wa": "WhatsApp"});
 const LANGS = ['en', 'lg', 'sw', 'fr'];
 const lang = 'en';
@@ -418,7 +427,7 @@ const CURS = ['UGX', 'USD', 'EUR', 'GBP', 'JPY'];
 const money = (n, c) => (SYM[c] || c + ' ') + Math.round(n).toLocaleString('en-US');
 const toUGX = (a, c) => c === 'UGX' ? a : a * (S.rates[c] || 0);
 const conv = (a, from, to) => { const u = toUGX(a, from); return to === 'UGX' ? u : u / (S.rates[to] || 1); };
-const waNum = () => normPhone(S.cfg.whatsapp);
+const waNum = () => normPhone(S.cfg.whatsapp) || normPhone(DEFAULTS.whatsapp);
 const waLink = msg => 'https://wa.me/' + waNum() + (msg ? '?text=' + encodeURIComponent(msg) : '');
 const mixWhite = (hex, t) => { const n = parseInt(hex.slice(1), 16); const m = c => Math.round(c + (255 - c) * t); return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(m).map(v => v.toString(16).padStart(2, '0')).join(''); };
 const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
@@ -473,6 +482,19 @@ const ICONS = {
   sliders: '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  eyeoff: '<path d="M3 3l18 18M10 6a9 9 0 012-.5c6 0 9.500 6.500 9.500 6.500a15 15 0 01-3.200 3.800M6.300 7.300A15 15 0 002.500 12S6 18.500 12 18.500a9 9 0 003.500-.7"/>',
+  trash: '<path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v6M14 11v6"/>',
+  out: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
+  play: '<path d="M8 5.500v13l11-6.500z"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>'
 };
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -517,11 +539,11 @@ function applyConfig() {
   $('#ctaWa').href = waLink(cfgText('waMessage')); $('#ctaCall').href = telHref();
   /* contact */
   const items = [];
-  if (c.phone) items.push(`<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}"><i>☎</i><span>${esc(c.phone)}</span></a>`);
-  if (waNum()) items.push(`<a href="${waLink(cfgText('waMessage'))}" target="_blank" rel="noopener"><i>✆</i><span>WhatsApp: +${esc(waNum())}</span></a>`);
-  if (c.email) items.push(`<a href="mailto:${esc(c.email)}"><i>✉</i><span>${esc(c.email)}</span></a>`);
-  if (c.address) items.push(`<div><i>⌖</i><span>${esc(c.address)}</span></div>`);
-  if (c.hours) items.push(`<div><i>◷</i><span>${esc(c.hours)}</span></div>`);
+  if (c.phone) items.push(`<a href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${ico('phone')}<span>${esc(c.phone)}</span></a>`);
+  if (waNum()) items.push(`<a href="${waLink(cfgText('waMessage'))}" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24"><use href="#waicon"/></svg><span>WhatsApp: +${esc(waNum())}</span></a>`);
+  if (c.email) items.push(`<a href="mailto:${esc(c.email)}">${ico('mail')}<span>${esc(c.email)}</span></a>`);
+  if (c.address) items.push(`<div>${ico('pin')}<span>${esc(c.address)}</span></div>`);
+  if (c.hours) items.push(`<div>${ico('clock')}<span>${esc(c.hours)}</span></div>`);
   $('#clist').innerHTML = items.join('');
   const mf = $('#mapFrame'); if (c.address) { const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(c.address) + '&output=embed'; if (mf.dataset.s !== src) { mf.dataset.s = src; mf.src = src; } mf.hidden = false; } else mf.hidden = true;
   const soc = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['x', 'X'], ['youtube', 'YouTube']].filter(([k]) => safeUrl(c[k]));
@@ -529,7 +551,7 @@ function applyConfig() {
   $('#soc').innerHTML = socHtml; $('#fsoc').innerHTML = (waNum() ? `<a href="${waLink(cfgText('waMessage'))}" target="_blank" rel="noopener">${t('foot.wa')}</a>` : '') + socHtml;
   /* whatsapp */
   const wa = $('#waFloat'), on = c.waFloating !== false && !!waNum() && !isAdminRoute();
-  wa.hidden = !on; wa.href = waLink(cfgText('waMessage'));
+  wa.hidden = !on; wa.href = waLink(cfgText('waMessage')); $('#waTip').href = wa.href;
   if (!on) $('#waTip').hidden = true;
   else if (!applyConfig.tip) { applyConfig.tip = 1; $('#waTip').hidden = false; setTimeout(() => { $('#waTip').hidden = true; }, 9000); }
   $('#year').textContent = new Date().getFullYear();
@@ -544,15 +566,25 @@ function visibleProps() {
     (!f.q || [p.title, p.location, p.type, p.description, (p.features || []).join(' ')].join(' ').toLowerCase().includes(f.q)))
     .sort((x, y) => (y.featured ? 1 : 0) - (x.featured ? 1 : 0) || y.createdAt - x.createdAt);
 }
+function starsHTML(n) {
+  const one = k => { const pct = Math.max(0, Math.min(1, n - k)) * 100; return `<span class="st">${svg('star')}<span class="fill" style="width:${pct}%">${svg('star')}</span></span>`; };
+  return `<span class="stars" role="img" aria-label="Rated ${n.toFixed(1)} out of 5">${[0, 1, 2, 3, 4].map(one).join('')}</span>`;
+}
 function ratingBlock(p) {
   const n = Number(p.rating), c = Number(p.reviewCount) || 0;
   if (!Number.isFinite(n) || n < 1 || n > 5) return '';
-  const full = Math.floor(n), half = n - full >= .5 ? 1 : 0;
-  return `<div class="rating"><span class="rating-stars" aria-label="Rated ${n.toFixed(1)} out of 5">${'★'.repeat(full + half)}${'☆'.repeat(5 - full - half)}</span><strong class="rating-number">${n.toFixed(1)}</strong>${c > 0 ? `<span class="rating-count">(${c} ${c === 1 ? 'review' : 'reviews'})</span>` : ''}</div>`;
+  return `<div class="rating"><span class="rating-number">${n.toFixed(1)}</span>${starsHTML(n)}${c > 0 ? `<span class="rating-count">${c} ${c === 1 ? 'review' : 'reviews'}</span>` : ''}</div>`;
 }
 const priceText = p => priceParts(p).main.replace(/<[^>]+>/g, '');
 const mapsUrl = p => safeUrl(p.mapLink) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.location || '');
-const shareLink = p => 'https://wa.me/?text=' + encodeURIComponent(`${p.title} — ${priceText(p)}\n${location.origin}${location.pathname}#/p/${p.id}`);
+const shareUrl = p => `${location.origin}${location.pathname}#/p/${p.id}`;
+async function shareProp(id) {
+  const p = (S.props || []).find(x => x.id === id); if (!p) return;
+  const data = { title: p.title, text: `${p.title} — ${priceText(p)}`, url: shareUrl(p) };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(data.url); toast(t('m.copied')); } catch { prompt('Copy this link:', data.url); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (b) { e.preventDefault(); shareProp(b.dataset.share); } });
 const telHref = () => 'tel:' + (S.cfg.phone || '').replace(/[^\d+]/g, '');
 function cardHTML(p) {
   const pr = priceParts(p), closed = p.status && p.status !== 'Available', img = safeUrl((p.images || [])[0]) || PLACEHOLDER, rent = p.purpose === 'For rent', fav = FAV.has(p.id);
@@ -560,13 +592,13 @@ function cardHTML(p) {
   if (!items.length) items.push([TYPE_ICON[p.type] || 'house', tv(p.type)]); if (p.size) items.push(['area', p.size]);
   const meta = items.map(([i, x]) => `<span>${ico(i)}${esc(x)}</span>`).join('');
   return `<article class="property${closed ? ' closed' : ''}"><div class="photo" data-open="${esc(p.id)}"><img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">
-    <span class="tag${rent ? ' rent' : ''}">${esc(tv(p.purpose || 'For sale'))}</span>${p.featured ? `<span class="tag feat">${t('card.feat')}</span>` : ''}${p.video ? `<span class="tag vid">${t('card.video')}</span>` : ''}${closed ? `<div class="ribbon">${esc(tv(p.status))}</div>` : ''}
+    <span class="tag${rent ? ' rent' : ''}">${esc(tv(p.purpose || 'For sale'))}</span>${p.featured ? `<span class="tag feat">${ico('star')}${t('card.feat')}</span>` : ''}${p.video ? `<span class="tag vid">${ico('play')}${t('card.video')}</span>` : ''}${closed ? `<div class="ribbon">${esc(tv(p.status))}</div>` : ''}
     <button class="heart${fav ? ' on' : ''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save ${esc(p.title)}">${ico('heart')}</button></div>
     <div class="details"><h3>${esc(p.title)}</h3><div class="location">${ico('pin')}${esc(p.location)}</div>${ratingBlock(p)}<div class="cprice${rent ? ' rent' : ''}">${pr.main}</div><div class="meta">${meta}</div>
     <div class="cardact"><button class="vbtn" type="button" data-open="${esc(p.id)}">View Details ${ico('arrow')}</button>
     <a class="rbtn" href="${telHref()}" aria-label="Call us about ${esc(p.title)}">${ico('phone')}</a>
     <a class="rbtn wa" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(p.title)}" href="${waLink(t('wa.hello') + ' ' + p.title)}"><svg class="ico-wa" viewBox="0 0 24 24" width="20" height="20"><use href="#waicon"/></svg></a>
-    <a class="rbtn" target="_blank" rel="noopener" aria-label="Share ${esc(p.title)} on WhatsApp" href="${shareLink(p)}">${ico('share')}</a></div></div></article>`;
+    <button class="rbtn" type="button" data-share="${esc(p.id)}" aria-label="Share ${esc(p.title)}">${ico('share')}</button></div></div></article>`;
 }
 const CATS = [['Land', 'land', 'Land', 'Plots & acreage'], ['House', 'house', 'Houses', 'Family homes'], ['Apartment', 'building', 'Apartments', 'Urban living'], ['Commercial', 'shop', 'Commercial', 'Business spaces']];
 function renderProps() {
@@ -577,14 +609,14 @@ function renderProps() {
   $('#demoNote').hidden = !Store.demo;
   const avail = all.filter(p => !p.status || p.status === 'Available').length, types = new Set(all.map(p => p.type)).size;
   const st = all.length ? [['house', all.length, 'Properties Listed'], ['tag', avail, 'Available Now'], ['grid', types, 'Property Types'], ['chat', '24/7', 'WhatsApp Support']] : [['chat', '24/7', 'WhatsApp Support']];
-  $('#hstats').innerHTML = st.map(([i, n, l]) => `<div class="hstat">${ico(i)}<div><b>${n}</b><small>${l}</small></div></div>`).join('');
+  $('#hstats').innerHTML = st.map(([i, n, l]) => `${l === 'WhatsApp Support' ? `<a class="hstat" target="_blank" rel="noopener" href="${waLink(cfgText('waMessage'))}">` : '<div class="hstat">'}${ico(i)}<div><b>${n}</b><small>${l}</small></div>${l === 'WhatsApp Support' ? '</a>' : '</div>'}`).join('');
   $('#catGrid').innerHTML = CATS.map(([ty, ic, name, sub]) => {
     const list = all.filter(p => p.type === ty), im = safeUrl(list.map(p => (p.images || [])[0]).find(Boolean)) || CAT_IMG[ty];
     return `<article class="cat" data-cat="${ty}" tabindex="0" role="button" aria-label="${name} properties"><div class="cimg" style="background-image:url('${esc(im)}')"></div><div class="cbody"><span class="cico">${ico(ic)}</span><div><h3>${name}</h3><small>${sub}</small><em>${list.length} ${list.length === 1 ? 'property' : 'properties'}</em></div><span class="go">${ico('arrow')}</span></div></article>`;
   }).join('');
   const f = S.f;
   $$('#pills [data-pf]').forEach(b => { const v = b.dataset.pf; b.classList.toggle('on', v === 'all' ? !f.type && !f.purpose && !f.saved && !f.q : v === 'saved' ? f.saved : (() => { const [k, val] = v.split('='); return f[k] === val; })()); });
-  $('#savedPill').textContent = '♥ Saved' + (FAV.size ? ` (${FAV.size})` : '');
+  $('#savedPill').innerHTML = ico('heart') + ' Saved' + (FAV.size ? ` (${FAV.size})` : '');
 }
 $('#propertyGrid').addEventListener('click', e => {
   const f = e.target.closest('[data-fav]');
@@ -603,15 +635,15 @@ function openProp(id, skipHash) {
   const facts = [[t('f.type'), tv(p.type)], [t('f.purpose'), tv(p.purpose)], [t('f.status'), tv(p.status || 'Available')], [t('f.size'), p.size], [t('f.beds'), p.bedrooms], [t('f.baths'), p.bathrooms]].filter(([, v]) => v !== null && v !== undefined && v !== '');
   const msg = `${t('wa.hello')} ${p.title} (${p.location})`;
   $('#mbody').innerHTML = `<div class="gal" id="galMain"></div><div class="thumbs" id="galThumbs"></div>
-  <div class="mcont"><div><div class="eyebrow">${esc(tv(p.purpose || ''))} · ${esc(tv(p.type || ''))}</div><h2>${esc(p.title)}</h2><div class="location" style="font-size:14px">⌖ ${esc(p.location)}</div>${ratingBlock(p)}
+  <div class="mcont"><div><div class="eyebrow">${esc(tv(p.purpose || ''))} · ${esc(tv(p.type || ''))}</div><h2>${esc(p.title)}</h2><div class="location" style="font-size:14px">${ico('pin')}${esc(p.location)}</div>${ratingBlock(p)}
     <div class="facts">${facts.map(([k, v]) => `<div>${k}<b>${esc(v)}</b></div>`).join('')}</div>
     ${p.description ? `<h4 style="margin:18px 0 6px">${t('m.about')}</h4><p class="desc">${esc(p.description)}</p>` : ''}
     ${(p.features || []).length ? `<h4 style="margin:18px 0 8px">${t('m.features')}</h4><div class="chips">${p.features.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
     ${p.location ? `<h4 style="margin:22px 0 8px">${t('m.location')}</h4><iframe class="map" loading="lazy" title="Map" src="https://maps.google.com/maps?q=${encodeURIComponent(p.location)}&output=embed"></iframe>` : ''}</div>
   <aside class="mside"><div class="price" style="font-size:26px">${pr.main}</div>${pr.sub ? `<div class="psub">${pr.sub}</div>` : ''}
     <a class="btn wa" target="_blank" rel="noopener" href="${waLink(msg)}"><svg class="ico-wa" viewBox="0 0 24 24"><use href="#waicon"/></svg> ${t('m.wa')}</a>
-    <a class="btn" href="tel:${esc((S.cfg.phone || '').replace(/[^\d+]/g, ''))}">${t('m.call')}</a>
-    <button class="btn outline" id="mEnq">${t('m.enq')}</button><a class="btn outline" target="_blank" rel="noopener" href="${mapsUrl(p)}">📍 Open in Google Maps</a><a class="btn outline" target="_blank" rel="noopener" href="${shareLink(p)}">⤴ Share on WhatsApp</a></aside></div>`;
+    <a class="btn" href="${telHref()}">${ico('phone')} ${t('m.call')}</a>
+    <button class="btn outline" id="mEnq">${ico('mail')} ${t('m.enq')}</button><a class="btn outline" target="_blank" rel="noopener" href="${mapsUrl(p)}">${ico('pin')} Open in Google Maps</a><button class="btn outline" type="button" data-share="${esc(p.id)}">${ico('share')} Share this property</button></aside></div>`;
   drawGal();
   $('#mEnq').onclick = () => { closeModal(); $('#enqProp').value = p.title; location.hash = '#contact'; };
   const m = $('#modal'); m.hidden = false; m.scrollTop = 0; document.body.style.overflow = 'hidden'; $('#mclose').focus();
@@ -746,7 +778,7 @@ const TABS = [['dash', 'Dashboard', 'dashboard'], ['props', 'Properties', 'build
 function drawAdmin() {
   if (!A.user) return;
   root.innerHTML = `<div class="abar"><div class="wrap"><div class="in"><div class="brand"><span class="mark brandlogo"></span><span class="bname">${esc(S.cfg.name)}<small>Admin panel</small></span></div>
-  <div style="display:flex;gap:8px"><a class="btn outline sm" href="#home">View site ↗</a><button class="btn outline sm" id="so">Sign out</button></div></div>
+  <div style="display:flex;gap:8px"><a class="btn outline sm" href="#home">${ico('ext')} View site</a><button class="btn outline sm" id="so">${ico('out')} Sign out</button></div></div>
   <div class="tabs" role="tablist">${TABS.map(([k, n, ic]) => `<button role="tab" data-tab="${k}" class="${A.tab === k ? 'on' : ''}">${ico(ic)}<span>${n}</span></button>`).join('')}</div></div></div>
   ${Store.demo ? '<div class="wrap"><div class="demo">Preview mode: changes are saved only in this browser. Connect Firebase to go live.</div></div>' : ''}
   <div class="wrap apage" id="apage"></div>`;
@@ -762,7 +794,7 @@ async function tabDash() {
   page('<p style="color:var(--muted)">Loading…</p>'); await loadAll();
   const av = A.props.filter(p => p.status === 'Available' || !p.status).length, nw = A.enq.filter(e => !e.read).length;
   page(`<div class="stats"><div class="stat"><b>${A.props.length}</b><span>Total properties</span></div><div class="stat"><b>${av}</b><span>Available</span></div><div class="stat"><b>${A.props.filter(p => p.featured).length}</b><span>Featured</span></div><div class="stat"><b>${nw}</b><span>New enquiries</span></div></div>
-  <div class="card"><h3>Quick actions</h3><p class="sub">Common jobs.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="qa1">+ Add property</button><button class="btn outline" id="qa2">Edit logo, name & video</button><button class="btn outline" id="qa3">View enquiries</button><a class="btn outline" href="#home">Open website ↗</a></div></div>`);
+  <div class="card"><h3>Quick actions</h3><p class="sub">Common jobs.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="qa1">${ico('plus')} Add property</button><button class="btn outline" id="qa2">Edit logo, name & video</button><button class="btn outline" id="qa3">View enquiries</button><a class="btn outline" href="#home">Open website ↗</a></div></div>`);
   $('#qa1').onclick = () => { A.tab = 'props'; drawAdmin(); openEditor(); }; $('#qa2').onclick = () => { A.tab = 'brand'; drawAdmin(); }; $('#qa3').onclick = () => { A.tab = 'enq'; drawAdmin(); };
 }
 
@@ -773,10 +805,10 @@ async function tabProps() {
 function renderPropList() {
   const q = (A.pq || '').toLowerCase();
   const list = A.props.filter(p => !q || (p.title + ' ' + p.location).toLowerCase().includes(q));
-  page(`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"><button class="btn" id="addP">+ Add property</button><input class="fld" id="pq" placeholder="Search your properties" value="${esc(A.pq || '')}" style="max-width:300px"></div>
+  page(`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"><button class="btn" id="addP">${ico('plus')} Add property</button><input class="fld" id="pq" placeholder="Search your properties" value="${esc(A.pq || '')}" style="max-width:300px"></div>
   ${list.length ? list.map(p => `<div class="prow">${(p.images || [])[0] ? `<img src="${esc(safeUrl(p.images[0]))}" alt="">` : '<div class="nothumb"></div>'}
-   <div class="info"><b>${esc(p.title)}</b><span>${esc(p.type)} · ${esc(p.purpose)} · ${p.price ? money(p.price, p.currency || 'UGX') : 'No price'} · ${esc(p.location)}</span><div style="margin-top:4px">${p.published === false ? '<span class="badge r">Hidden</span>' : ''}${p.featured ? '<span class="badge g">Featured</span>' : ''}<span class="badge">${esc(p.status || 'Available')}</span>${p.video ? '<span class="badge">Video</span>' : ''}<span class="badge">${(p.images || []).length} photos</span></div></div>
-   <div class="acts"><button class="btn outline sm" data-edit="${esc(p.id)}">Edit</button><button class="btn outline sm" data-vis="${esc(p.id)}">${p.published === false ? 'Show' : 'Hide'}</button><button class="btn danger sm" data-del="${esc(p.id)}">Delete</button></div></div>`).join('') : '<div class="card" style="text-align:center;color:var(--muted)">No properties yet. Click “+ Add property”.</div>'}`);
+   <div class="info"><b>${esc(p.title)}</b><span>${esc(p.type)} · ${esc(p.purpose)} · ${p.price ? money(p.price, p.currency || 'UGX') : 'No price'} · ${esc(p.location)}</span>${ratingBlock(p) || '<span style="font-size:11px;color:var(--muted)">No rating yet · tap Edit to add one</span>'}<div style="margin-top:4px">${p.published === false ? '<span class="badge r">Hidden</span>' : ''}${p.featured ? '<span class="badge g">Featured</span>' : ''}<span class="badge">${esc(p.status || 'Available')}</span>${p.video ? '<span class="badge">Video</span>' : ''}<span class="badge">${(p.images || []).length} photos</span></div></div>
+   <div class="acts"><button class="btn outline sm" data-edit="${esc(p.id)}">${ico('edit')} Edit</button><button class="btn outline sm" data-vis="${esc(p.id)}">${ico(p.published === false ? 'eye' : 'eyeoff')} ${p.published === false ? 'Show' : 'Hide'}</button><button class="btn danger sm" data-del="${esc(p.id)}">${ico('trash')} Delete</button></div></div>`).join('') : '<div class="card" style="text-align:center;color:var(--muted)">No properties yet. Click “+ Add property”.</div>'}`);
   $('#addP').onclick = () => openEditor(); $('#pq').oninput = e => { A.pq = e.target.value; const pos = e.target.selectionStart; renderPropList(); const n = $('#pq'); n.focus(); n.setSelectionRange(pos, pos); };
   $$('[data-edit]').forEach(b => b.onclick = () => openEditor(b.dataset.edit));
   $$('[data-vis]').forEach(b => b.onclick = async () => { const p = A.props.find(x => x.id === b.dataset.vis); try { await Store.saveProperty({ published: p.published === false }, p.id); p.published = p.published === false; renderPropList(); await refreshPublic(); } catch (e) { toast(e.message, true); } });
@@ -802,14 +834,17 @@ function openEditor(id) {
    <label class="l">Price note <span class="hint">(optional)</span><input class="fld" name="priceNote" value="${v('priceNote')}" maxlength="40" placeholder="e.g. per month, negotiable"></label>
    <label class="l">Status<select class="fld" name="status">${opts(['Available', 'Under offer', 'Sold', 'Rented'], p?.status || 'Available')}</select></label>
    <label class="l full">Location *<input class="fld" name="location" value="${v('location')}" maxlength="200" placeholder="e.g. Kira, Wakiso District"></label>
-   <label class="l">Client rating <span class="hint">(optional, only from genuine feedback)</span><input class="fld" name="rating" type="number" min="1" max="5" step="0.1" value="${v('rating')}" placeholder="e.g. 4.8"></label>
-   <label class="l">Number of reviews <span class="hint">(optional)</span><input class="fld" name="reviewCount" type="number" min="0" step="1" value="${v('reviewCount')}" placeholder="e.g. 12"></label>
+   <div class="ratebox"><h4>${ico('star')} Rating & reviews</h4><p>Optional. Shown as gold stars on the property card and details page. Only use genuine client feedback.</p>
+    <div class="pickstars" id="pickStars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">${svg('star')}</button>`).join('')}</div>
+    <div class="fgrid" style="margin-top:12px"><label class="l">Exact rating (1 to 5)<input class="fld" name="rating" type="number" min="1" max="5" step="0.1" value="${v('rating')}" placeholder="e.g. 4.8"></label>
+    <label class="l">Number of reviews<input class="fld" name="reviewCount" type="number" min="0" step="1" value="${v('reviewCount')}" placeholder="e.g. 12"></label></div>
+    <div class="rp" id="ratePrev"></div><button type="button" class="btn outline sm" id="rateClear" style="margin-top:8px">Remove rating</button></div>
    <label class="l full">Google Maps link <span class="hint">(optional: open Google Maps → find the place → Share → Copy link)</span><input class="fld" name="mapLink" value="${v('mapLink')}" maxlength="400" placeholder="https://maps.app.goo.gl/…"></label>
    <label class="l">Size <span class="hint">(plot size / floor area)</span><input class="fld" name="size" value="${v('size')}" maxlength="60" placeholder="e.g. 50 x 100 ft, 0.25 acre"></label>
    <div class="fgrid" style="gap:14px"><label class="l">Bedrooms<input class="fld" name="bedrooms" type="number" min="0" value="${v('bedrooms')}"></label><label class="l">Bathrooms<input class="fld" name="bathrooms" type="number" min="0" value="${v('bathrooms')}"></label></div>
    <label class="l full">Description<textarea class="fld" name="description" maxlength="5000" style="min-height:130px">${v('description')}</textarea></label>
    <label class="l full">Features <span class="hint">(separate with commas)</span><input class="fld" name="features" value="${esc((p?.features || []).join(', '))}" placeholder="Title available, Gated, Water, Parking"></label>
-   <label class="chk"><input type="checkbox" name="featured"${p?.featured ? ' checked' : ''}> Featured (shown first, with a ★)</label>
+   <label class="chk"><input type="checkbox" name="featured"${p?.featured ? ' checked' : ''}> Featured (shown first, with a star badge)</label>
    <label class="chk"><input type="checkbox" name="published"${p?.published === false ? '' : ' checked'}> Visible on website</label>
   </div>
   <div class="card" style="margin:18px 0 0"><h3>Photos</h3><p class="sub">The first photo is the cover. Large photos are resized automatically.</p><div class="mgrid" id="imgGrid"></div>
@@ -823,12 +858,18 @@ function openEditor(id) {
   $('#vidIn').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 100 * 1024 * 1024) return toast('Video is larger than 100 MB. Compress it or paste a YouTube link instead.', true); await uploadMany([f], 'videos', $('#vidUpl'), {}, url => { A.edit.video = url; A.edit.uploaded.push(url); $('#vidUrl').value = /^blob:/.test(url) ? '' : url; drawMedia(); }); };
   $('#vidUrl').onchange = e => { A.edit.video = safeUrl(e.target.value); drawMedia(); };
   $('#pcancel').onclick = async () => { for (const u of A.edit.uploaded) await Store.deleteFile(u); closeSheet(); };
+  const pf = $('#pf'), drawRate = () => { const n = Number(pf.rating.value), ok = n >= 1 && n <= 5;
+    $$('#pickStars [data-star]').forEach(b => b.classList.toggle('on', ok && +b.dataset.star <= Math.round(n)));
+    $('#ratePrev').innerHTML = ok ? ratingBlock({ rating: n, reviewCount: pf.reviewCount.value }) : '<span style="color:var(--muted);font-size:12px">No rating set. Tap a star above.</span>'; };
+  $$('#pickStars [data-star]').forEach(b => b.onclick = () => { pf.rating.value = b.dataset.star; if (!pf.reviewCount.value) pf.reviewCount.value = ''; drawRate(); });
+  pf.rating.addEventListener('input', drawRate); pf.reviewCount.addEventListener('input', drawRate);
+  $('#rateClear').onclick = () => { pf.rating.value = ''; pf.reviewCount.value = ''; drawRate(); }; drawRate();
   $('#pf').addEventListener('submit', saveProperty);
 }
 const closeSheet = () => { $('#sheet')?.remove(); document.body.style.overflow = ''; A.edit = null; };
 function drawMedia() {
   const e = A.edit; if (!e || !$('#imgGrid')) return;
-  $('#imgGrid').innerHTML = e.images.map((u, i) => `<div class="mitem"><img src="${esc(safeUrl(u))}" alt="">${i === 0 ? '<span class="cv">Cover</span>' : ''}<div class="bar">${i ? `<button type="button" data-cov="${i}" title="Make cover">★</button>` : ''}<button type="button" data-rm="${i}" title="Remove">✕</button></div></div>`).join('');
+  $('#imgGrid').innerHTML = e.images.map((u, i) => `<div class="mitem"><img src="${esc(safeUrl(u))}" alt="">${i === 0 ? '<span class="cv">Cover</span>' : ''}<div class="bar">${i ? `<button type="button" data-cov="${i}" title="Make cover">${ico('star')}</button>` : ''}<button type="button" data-rm="${i}" title="Remove">${ico('x')}</button></div></div>`).join('');
   $$('[data-cov]').forEach(b => b.onclick = () => { const [u] = e.images.splice(+b.dataset.cov, 1); e.images.unshift(u); drawMedia(); });
   $$('[data-rm]').forEach(b => b.onclick = () => { e.images.splice(+b.dataset.rm, 1); drawMedia(); });
   $('#vidPrev').innerHTML = e.video ? `<div class="mprev">${/youtu|vimeo/.test(e.video) ? `<span style="font-size:13px;color:var(--muted)">Linked: ${esc(e.video)}</span>` : `<video src="${esc(safeUrl(e.video))}" controls muted playsinline preload="metadata"></video>`}<button type="button" class="btn danger sm" id="vidRm">Remove video</button></div>` : '';
