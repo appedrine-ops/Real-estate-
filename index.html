@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f0c18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Millennium Lands | Property Sales & Real Estate</title>
 <meta name="description" content="Explore land, homes and real estate opportunities. Contact us for property information and viewing appointments.">
 <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231c33'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23e8bd68' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
@@ -196,6 +199,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 .qa{background:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:14px 18px;margin-top:12px}.qa summary{cursor:pointer;font-weight:700}.qa p{margin:10px 0 0;font-size:14px;color:var(--muted)}
 #viewFields[hidden],#sellFields[hidden],#enqProp[hidden]{display:none}
 .property .psub{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.copy{flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -298,7 +302,7 @@ pre.code{background:#08060e;border:1px solid var(--line);border-radius:12px;padd
 <footer><div class="wrap"><div class="foot">
   <div><a class="brand" href="#home"><span class="mark brandlogo">E</span><span class="bname"><span data-t="name"></span><small data-t="tagline"></small></span></a><p style="margin-top:12px" data-i18n="foot.desc">Professional property enquiries for land, houses and real estate opportunities.</p><div class="soc" id="fsoc" style="margin-top:14px"></div></div>
   <div class="footlinks"><a href="#home">Home</a><a href="#listings">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-</div><div class="copy"><span>© <span id="year"></span> <span data-t="name"></span>. <span data-i18n="foot.rights">All rights reserved.</span></span><a href="#admin" id="adminLink" style="display:none;opacity:.85;border:1px solid var(--line);padding:4px 12px;border-radius:99px;align-items:center;gap:6px"><i class="ic" data-ico="lock"></i> Admin login</a></div></div></footer>
+</div><div class="copy"><span>© <span id="year"></span> <span data-t="name"></span>. <span data-i18n="foot.rights">All rights reserved.</span></span><button type="button" id="installBtn" hidden style="opacity:.95;border:1px solid var(--gold);background:transparent;color:inherit;padding:4px 14px;border-radius:99px;cursor:pointer;font:inherit">📲 Install app</button><a href="#admin" id="adminLink" style="display:none;opacity:.85;border:1px solid var(--line);padding:4px 12px;border-radius:99px;align-items:center;gap:6px"><i class="ic" data-ico="lock"></i> Admin login</a></div></div></footer>
 
 <a class="wafloat" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" hidden><svg viewBox="0 0 24 24"><use href="#waicon"/></svg></a>
 <a class="watip" id="waTip" target="_blank" rel="noopener" hidden data-i18n="wa.tip">Chat with us on WhatsApp</a>
@@ -632,6 +636,12 @@ function applyConfig() {
 }
 /* email fallback for visitors who cannot use WhatsApp */
 const mailHref = (subject, body) => `mailto:${S.cfg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+/* installable app */
+let installEv = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; $('#installBtn').hidden = false; });
+addEventListener('appinstalled', () => { installEv = null; $('#installBtn').hidden = true; });
+$('#installBtn').onclick = async () => { if (!installEv) return; installEv.prompt(); await installEv.userChoice.catch(() => { }); installEv = null; $('#installBtn').hidden = true; };
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 const isAdminRoute = () => location.hash.startsWith('#admin');
 /* the footer Admin link shows only on a device where an admin is signed in */
 const showAdminLink = on => {
